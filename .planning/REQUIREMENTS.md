@@ -1,0 +1,103 @@
+# Requirements
+
+## v1 Requirements
+
+### Configuration & Architecture
+- [ ] **ARCH-01**: Provider-based architecture initialized at app root (`<ReleaseGlowProvider>`)
+- [ ] **ARCH-02**: Config-driven feature definition (features defined in config object, not imperative API)
+- [ ] **ARCH-03**: TypeScript implementation with strict mode
+- [ ] **ARCH-04**: TypeScript types exported for all public APIs (ReleaseGlowConfig, FeatureItem, etc.)
+
+### Target Registration
+- [ ] **TARGET-01**: GlowTarget wrapper component for registering UI targets
+- [ ] **TARGET-02**: Target registration via target ID (string identifier, not CSS selector)
+- [ ] **TARGET-03**: Provider tracks registered targets (mount/unmount lifecycle)
+- [ ] **TARGET-04**: Graceful handling when target not rendered (no errors, silently skip)
+
+### Eligibility Engine
+- [ ] **ELIG-01**: Check if feature is active for current release (via activeFeatureIds config)
+- [ ] **ELIG-02**: Check if target component is currently mounted
+- [ ] **ELIG-03**: Check if user has already dismissed the feature
+- [ ] **ELIG-04**: Support custom eligibility rules via config (optional rules.isEligible function)
+- [ ] **ELIG-05**: Skip feature silently if any eligibility check fails
+
+### Persistence & Exclusion
+- [ ] **PERSIST-01**: localStorage-based exclusion by default (key: `releaseglow:<userId | "anon">`)
+- [ ] **PERSIST-02**: Storage-agnostic architecture (customizable via config.exclusion)
+- [ ] **PERSIST-03**: Version-scoped exclusion (store `featureId@version`, not just `featureId`)
+- [ ] **PERSIST-04**: Re-highlight feature if version changes (even if previously dismissed)
+- [ ] **PERSIST-05**: Fallback to in-memory storage if localStorage unavailable (QuotaExceededError, disabled)
+- [ ] **PERSIST-06**: Exclusion on dismissal (mark feature as seen when user dismisses)
+
+### Display & Highlighting
+- [ ] **DISPLAY-01**: Single-feature display mode (only one highlight shown at a time)
+- [ ] **DISPLAY-02**: Visual highlight overlay rendering (positioning logic, no built-in styles)
+- [ ] **DISPLAY-03**: Headless UI primitives (users provide all styling via custom components or CSS)
+- [ ] **DISPLAY-04**: Content display (title and description from feature config)
+- [ ] **DISPLAY-05**: Dismissal UI mechanism (close button/click handler)
+- [ ] **DISPLAY-06**: Keyboard navigation (ESC key to dismiss)
+
+### Developer Experience
+- [ ] **DX-01**: README documentation with quick start guide
+- [ ] **DX-02**: README documentation with API reference overview
+- [ ] **DX-03**: Example usage in README (complete working example)
+- [ ] **DX-04**: Unit tests for eligibility logic
+- [ ] **DX-05**: Unit tests for exclusion/persistence logic
+- [ ] **DX-06**: Unit tests for target matching logic
+
+### Distribution
+- [ ] **DIST-01**: npm package published as @releaseglow/react
+- [ ] **DIST-02**: Package includes TypeScript type definitions (.d.ts files)
+- [ ] **DIST-03**: Package bundle size <5KB gzipped (verified via size-limit)
+- [ ] **DIST-04**: React as peer dependency (not bundled, versions 16.8.0 || 17.x || 18.x || 19.x)
+
+---
+
+## v2 Requirements (Deferred)
+
+### Multi-Feature Display
+- [ ] Multi-feature simultaneous display mode (show multiple highlights at once)
+- [ ] Priority-based ordering (display higher priority features first)
+- [ ] Queue strategies (configurable via display.order in config)
+
+### Custom Rendering
+- [ ] Custom render functions (config.ui.renderOverlay, config.ui.renderBadge)
+- [ ] Lifecycle callbacks (onShow, onDismiss hooks)
+- [ ] Animation controls (fade in/out, customizable transitions)
+
+### Enhanced UX
+- [ ] Automatic scrolling (scroll target into view if off-screen)
+- [ ] Keyboard navigation enhancements (Tab trapping, arrow keys if multi-step)
+
+### Documentation & Examples
+- [ ] Demo site (live interactive examples)
+- [ ] Comprehensive docs site (beyond README)
+- [ ] Public launch promotion (Reddit/HN announcement)
+
+---
+
+## Out of Scope
+
+- **Step-by-step product tours** — ReleaseGlow highlights new features, not guided onboarding flows. Use dedicated tour libraries (Intro.js, Shepherd.js) for multi-step tours.
+- **User segmentation system** — Beyond simple userId support. Advanced segmentation should use custom eligibility rules or external feature flags.
+- **Modal-based announcements** — Breaks contextual highlighting value proposition. Features are highlighted where they appear in UI, not in popups.
+- **Real-time analytics** — Backend dependency and scope creep. Users can implement via custom callbacks if needed.
+- **Built-in styling/themes** — Headless-only approach. Design system conflicts are too common; users provide all styles.
+- **SSR optimizations** — v0.1 doesn't handle SSR. Users wrap appropriately for Next.js/Remix environments.
+- **Hook-based targets** — `useGlowTarget()` deferred to v0.3. Wrapper component sufficient for v0.1.
+- **Framework-agnostic core** — Separate @releaseglow/core package deferred until demand exists. v0.1 ships single React package.
+- **Separate storage packages** — @releaseglow/storage-local deferred. v0.1 includes localStorage in main package.
+
+---
+
+## Traceability
+
+*Mapping of requirements to roadmap phases will be added when roadmap is created.*
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| TBD | TBD | Pending |
+
+---
+
+*Last updated: 2026-02-02 after requirements definition*
