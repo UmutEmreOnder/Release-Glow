@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    // Strict type checking
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+
+    // Fast .d.ts generation for libraries
+    "isolatedDeclarations": true,
+
+    // ES/Module configuration
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+
+    // JSX configuration for React
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+
+    // Declaration files
+    "declaration": true,
+    "declarationMap": true,
+
+    // Import/Export interop
+    "esModuleInterop": false,
+    "allowSyntheticDefaultImports": true,
+
+    // Best practices
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true
+  }
+}
