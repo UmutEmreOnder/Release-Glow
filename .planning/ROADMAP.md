@@ -28,10 +28,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. React and react-dom are NOT bundled in dist output (peer dependencies only)
   3. Package can be installed via npm and TypeScript types are automatically available
   4. Build output is under 5KB gzipped (verified via size-limit)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] TBD
+- [ ] 01-01-PLAN.md — Monorepo root setup (pnpm workspaces, Turborepo, base TypeScript)
+- [ ] 01-02-PLAN.md — Package scaffolding (@releaseglow/core + @releaseglow/react with dual format builds)
+- [ ] 01-03-PLAN.md — Development environment (example app, changesets, size-limit enforcement)
 
 ### Phase 2: Core Provider & Target System
 **Goal**: Features can be defined in config and UI targets can register/unregister with the provider
@@ -87,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Build Infrastructure | 0/TBD | Not started | - |
+| 1. Foundation & Build Infrastructure | 0/3 | Planned | - |
 | 2. Core Provider & Target System | 0/TBD | Not started | - |
 | 3. Eligibility & Display Logic | 0/TBD | Not started | - |
 | 4. Documentation & Testing | 0/TBD | Not started | - |
