@@ -12,7 +12,7 @@ ReleaseGlow v0.1 delivers a production-ready React library for contextual featur
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Build Infrastructure** - Project scaffolding, build tooling, and distribution setup
+- [x] **Phase 1: Foundation & Build Infrastructure** - Project scaffolding, build tooling, and distribution setup
 - [ ] **Phase 2: Core Provider & Target System** - Provider-based architecture with target registration and persistence
 - [ ] **Phase 3: Eligibility & Display Logic** - Feature eligibility checking and overlay rendering
 - [ ] **Phase 4: Documentation & Testing** - README, unit tests, and examples
@@ -31,9 +31,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo root setup (pnpm workspaces, Turborepo, base TypeScript)
-- [ ] 01-02-PLAN.md — Package scaffolding (@releaseglow/core + @releaseglow/react with dual format builds)
-- [ ] 01-03-PLAN.md — Development environment (example app, changesets, size-limit enforcement)
+- [x] 01-01-PLAN.md — Monorepo root setup (pnpm workspaces, Turborepo, base TypeScript)
+- [x] 01-02-PLAN.md — Package scaffolding (@releaseglow/core + @releaseglow/react with dual format builds)
+- [x] 01-03-PLAN.md — Development environment (example app, changesets, size-limit enforcement)
 
 ### Phase 2: Core Provider & Target System
 **Goal**: Features can be defined in config and UI targets can register/unregister with the provider
@@ -89,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Build Infrastructure | 0/3 | Planned | - |
+| 1. Foundation & Build Infrastructure | 3/3 | ✓ Complete | 2026-02-02 |
 | 2. Core Provider & Target System | 0/TBD | Not started | - |
 | 3. Eligibility & Display Logic | 0/TBD | Not started | - |
 | 4. Documentation & Testing | 0/TBD | Not started | - |

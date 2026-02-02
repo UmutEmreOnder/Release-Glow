@@ -5,8 +5,8 @@
 ### Configuration & Architecture
 - [ ] **ARCH-01**: Provider-based architecture initialized at app root (`<ReleaseGlowProvider>`)
 - [ ] **ARCH-02**: Config-driven feature definition (features defined in config object, not imperative API)
-- [ ] **ARCH-03**: TypeScript implementation with strict mode
-- [ ] **ARCH-04**: TypeScript types exported for all public APIs (ReleaseGlowConfig, FeatureItem, etc.)
+- [x] **ARCH-03**: TypeScript implementation with strict mode
+- [x] **ARCH-04**: TypeScript types exported for all public APIs (ReleaseGlowConfig, FeatureItem, etc.)
 
 ### Target Registration
 - [ ] **TARGET-01**: GlowTarget wrapper component for registering UI targets
@@ -46,10 +46,10 @@
 - [ ] **DX-06**: Unit tests for target matching logic
 
 ### Distribution
-- [ ] **DIST-01**: npm package published as @releaseglow/react
-- [ ] **DIST-02**: Package includes TypeScript type definitions (.d.ts files)
-- [ ] **DIST-03**: Package bundle size <5KB gzipped (verified via size-limit)
-- [ ] **DIST-04**: React as peer dependency (not bundled, versions 16.8.0 || 17.x || 18.x || 19.x)
+- [x] **DIST-01**: npm package published as @releaseglow/react
+- [x] **DIST-02**: Package includes TypeScript type definitions (.d.ts files)
+- [x] **DIST-03**: Package bundle size <5KB gzipped (verified via size-limit)
+- [x] **DIST-04**: React as peer dependency (not bundled, versions 16.8.0 || 17.x || 18.x || 19.x)
 
 ---
 
@@ -98,8 +98,8 @@
 |-------------|-------|--------|
 | ARCH-01 | Phase 2 | Pending |
 | ARCH-02 | Phase 2 | Pending |
-| ARCH-03 | Phase 1 | Pending |
-| ARCH-04 | Phase 1 | Pending |
+| ARCH-03 | Phase 1 | Complete |
+| ARCH-04 | Phase 1 | Complete |
 | TARGET-01 | Phase 2 | Pending |
 | TARGET-02 | Phase 2 | Pending |
 | TARGET-03 | Phase 2 | Pending |
@@ -127,11 +127,11 @@
 | DX-04 | Phase 4 | Pending |
 | DX-05 | Phase 4 | Pending |
 | DX-06 | Phase 4 | Pending |
-| DIST-01 | Phase 1 | Pending |
-| DIST-02 | Phase 1 | Pending |
-| DIST-03 | Phase 1 | Pending |
-| DIST-04 | Phase 1 | Pending |
+| DIST-01 | Phase 1 | Complete |
+| DIST-02 | Phase 1 | Complete |
+| DIST-03 | Phase 1 | Complete |
+| DIST-04 | Phase 1 | Complete |
 
 ---
 
-*Last updated: 2026-02-02 after roadmap creation*
+*Last updated: 2026-02-02 after Phase 1 completion*
