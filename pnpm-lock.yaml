@@ -27,6 +27,15 @@ importers:
         specifier: ^5.7.2
         version: 5.9.3
 
+  packages/core:
+    devDependencies:
+      tsdown:
+        specifier: ^0.3.0
+        version: 0.3.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
 packages:
 
   '@antfu/utils@8.1.1':
