@@ -14,7 +14,8 @@
     "lint": "turbo run lint",
     "type-check": "turbo run type-check",
     "test": "turbo run test",
-    "size": "turbo run size",
+    "size": "pnpm build && size-limit",
+    "size:why": "pnpm build && size-limit --why",
     "changeset": "changeset",
     "version": "changeset version",
     "publish-packages": "turbo run build lint type-check && changeset publish"
@@ -26,5 +27,19 @@
     "tsdown": "^0.3.0",
     "turbo": "^2.3.3",
     "typescript": "^5.7.2"
-  }
+  },
+  "size-limit": [
+    {
+      "name": "@releaseglow/core (ESM)",
+      "path": "packages/core/dist/index.js",
+      "limit": "2 KB",
+      "gzip": true
+    },
+    {
+      "name": "@releaseglow/react (ESM)",
+      "path": "packages/react/dist/index.js",
+      "limit": "4.5 KB",
+      "gzip": true
+    }
+  ]
 }
