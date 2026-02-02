@@ -1,0 +1,6 @@
+# pnpm workspace configuration
+# Defines package locations for the monorepo
+
+packages:
+  - 'packages/*'
+  - 'examples/*'
