@@ -92,12 +92,46 @@
 
 ## Traceability
 
-*Mapping of requirements to roadmap phases will be added when roadmap is created.*
+*Mapping of requirements to roadmap phases.*
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TBD | TBD | Pending |
+| ARCH-01 | Phase 2 | Pending |
+| ARCH-02 | Phase 2 | Pending |
+| ARCH-03 | Phase 1 | Pending |
+| ARCH-04 | Phase 1 | Pending |
+| TARGET-01 | Phase 2 | Pending |
+| TARGET-02 | Phase 2 | Pending |
+| TARGET-03 | Phase 2 | Pending |
+| TARGET-04 | Phase 2 | Pending |
+| ELIG-01 | Phase 3 | Pending |
+| ELIG-02 | Phase 3 | Pending |
+| ELIG-03 | Phase 3 | Pending |
+| ELIG-04 | Phase 3 | Pending |
+| ELIG-05 | Phase 3 | Pending |
+| PERSIST-01 | Phase 2 | Pending |
+| PERSIST-02 | Phase 2 | Pending |
+| PERSIST-03 | Phase 2 | Pending |
+| PERSIST-04 | Phase 2 | Pending |
+| PERSIST-05 | Phase 2 | Pending |
+| PERSIST-06 | Phase 3 | Pending |
+| DISPLAY-01 | Phase 3 | Pending |
+| DISPLAY-02 | Phase 3 | Pending |
+| DISPLAY-03 | Phase 3 | Pending |
+| DISPLAY-04 | Phase 3 | Pending |
+| DISPLAY-05 | Phase 3 | Pending |
+| DISPLAY-06 | Phase 3 | Pending |
+| DX-01 | Phase 4 | Pending |
+| DX-02 | Phase 4 | Pending |
+| DX-03 | Phase 4 | Pending |
+| DX-04 | Phase 4 | Pending |
+| DX-05 | Phase 4 | Pending |
+| DX-06 | Phase 4 | Pending |
+| DIST-01 | Phase 1 | Pending |
+| DIST-02 | Phase 1 | Pending |
+| DIST-03 | Phase 1 | Pending |
+| DIST-04 | Phase 1 | Pending |
 
 ---
 
-*Last updated: 2026-02-02 after requirements definition*
+*Last updated: 2026-02-02 after roadmap creation*

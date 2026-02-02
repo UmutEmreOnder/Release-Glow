@@ -1,0 +1,93 @@
+# Roadmap: ReleaseGlow
+
+## Overview
+
+ReleaseGlow v0.1 delivers a production-ready React library for contextual feature highlighting in four phases. Starting with build infrastructure that ensures minimal bundle size and correct TypeScript types, we progress through provider-based architecture with target registration, add eligibility checking and overlay rendering, then complete with documentation and comprehensive testing. Each phase delivers a verifiable capability that builds toward the core value: users discover new features exactly where they appear in the UI.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Foundation & Build Infrastructure** - Project scaffolding, build tooling, and distribution setup
+- [ ] **Phase 2: Core Provider & Target System** - Provider-based architecture with target registration and persistence
+- [ ] **Phase 3: Eligibility & Display Logic** - Feature eligibility checking and overlay rendering
+- [ ] **Phase 4: Documentation & Testing** - README, unit tests, and examples
+
+## Phase Details
+
+### Phase 1: Foundation & Build Infrastructure
+**Goal**: Project can be built, type-checked, bundled under 5KB gzipped, and published to npm
+**Depends on**: Nothing (first phase)
+**Requirements**: ARCH-03, ARCH-04, DIST-01, DIST-02, DIST-03, DIST-04
+**Success Criteria** (what must be TRUE):
+  1. Developer can run build and produce ESM + CJS bundles with TypeScript declarations
+  2. React and react-dom are NOT bundled in dist output (peer dependencies only)
+  3. Package can be installed via npm and TypeScript types are automatically available
+  4. Build output is under 5KB gzipped (verified via size-limit)
+**Plans**: TBD
+
+Plans:
+- [ ] TBD
+
+### Phase 2: Core Provider & Target System
+**Goal**: Features can be defined in config and UI targets can register/unregister with the provider
+**Depends on**: Phase 1
+**Requirements**: ARCH-01, ARCH-02, TARGET-01, TARGET-02, TARGET-03, TARGET-04, PERSIST-01, PERSIST-02, PERSIST-03, PERSIST-04, PERSIST-05
+**Success Criteria** (what must be TRUE):
+  1. Developer can wrap app root with ReleaseGlowProvider and pass features config
+  2. Developer can wrap UI components with GlowTarget using target IDs
+  3. Provider tracks which targets are currently mounted (registry updates on mount/unmount)
+  4. User dismissals are persisted to localStorage with version-scoped keys (featureId@version)
+  5. If localStorage fails (QuotaExceededError), fallback to in-memory storage works without errors
+**Plans**: TBD
+
+Plans:
+- [ ] TBD
+
+### Phase 3: Eligibility & Display Logic
+**Goal**: Eligible features are highlighted with dismissible overlays at target locations
+**Depends on**: Phase 2
+**Requirements**: ELIG-01, ELIG-02, ELIG-03, ELIG-04, ELIG-05, PERSIST-06, DISPLAY-01, DISPLAY-02, DISPLAY-03, DISPLAY-04, DISPLAY-05, DISPLAY-06
+**Success Criteria** (what must be TRUE):
+  1. User sees visual highlight overlay for features that are active, have mounted targets, and haven't been dismissed
+  2. User can see feature title and description in overlay positioned near target
+  3. User can dismiss overlay via close button or ESC key
+  4. After dismissal, feature never appears again (exclusion persisted)
+  5. Only one feature highlights at a time (single-feature display mode)
+  6. If custom eligibility rules are provided in config, they gate feature display correctly
+**Plans**: TBD
+
+Plans:
+- [ ] TBD
+
+### Phase 4: Documentation & Testing
+**Goal**: Library is documented, tested, and ready for external developers to integrate
+**Depends on**: Phase 3
+**Requirements**: DX-01, DX-02, DX-03, DX-04, DX-05, DX-06
+**Success Criteria** (what must be TRUE):
+  1. Developer can read README quick start and integrate library in under 5 minutes
+  2. Developer can reference README API documentation to understand all config options
+  3. Developer can run example code from README and see working feature highlight
+  4. Eligibility logic unit tests pass (feature active, target mounted, not dismissed, custom rules)
+  5. Exclusion/persistence unit tests pass (localStorage write, version-scoped keys, fallback)
+  6. Target matching unit tests pass (registration, unregistration, lifecycle)
+**Plans**: TBD
+
+Plans:
+- [ ] TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation & Build Infrastructure | 0/TBD | Not started | - |
+| 2. Core Provider & Target System | 0/TBD | Not started | - |
+| 3. Eligibility & Display Logic | 0/TBD | Not started | - |
+| 4. Documentation & Testing | 0/TBD | Not started | - |
