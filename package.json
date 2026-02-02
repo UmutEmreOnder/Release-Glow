@@ -17,7 +17,7 @@
     "size": "turbo run size",
     "changeset": "changeset",
     "version": "changeset version",
-    "publish-packages": "turbo run build && changeset publish"
+    "publish-packages": "turbo run build lint type-check && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.11",
