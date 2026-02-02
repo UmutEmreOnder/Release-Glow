@@ -45,10 +45,13 @@ Plans:
   3. Provider tracks which targets are currently mounted (registry updates on mount/unmount)
   4. User dismissals are persisted to localStorage with version-scoped keys (featureId@version)
   5. If localStorage fails (QuotaExceededError), fallback to in-memory storage works without errors
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] TBD
+- [ ] 02-01-PLAN.md — Types and storage adapter (StorageAdapter interface, LocalStorageAdapter with fallback)
+- [ ] 02-02-PLAN.md — Contexts and provider (TargetsContext, ExclusionsContext, ReleaseGlowProvider)
+- [ ] 02-03-PLAN.md — GlowTarget component (target registration wrapper with useEffect lifecycle)
+- [ ] 02-04-PLAN.md — Example integration (demo app with provider and verification)
 
 ### Phase 3: Eligibility & Display Logic
 **Goal**: Eligible features are highlighted with dismissible overlays at target locations
@@ -90,6 +93,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Build Infrastructure | 3/3 | ✓ Complete | 2026-02-02 |
-| 2. Core Provider & Target System | 0/TBD | Not started | - |
+| 2. Core Provider & Target System | 0/4 | Not started | - |
 | 3. Eligibility & Display Logic | 0/TBD | Not started | - |
 | 4. Documentation & Testing | 0/TBD | Not started | - |
