@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-02)
 ## Current Position
 
 Phase: 4 of 4 (Documentation & Testing) — In progress
-Plan: 2 of 4 complete
+Plan: 1 of 4 complete
 Status: In progress
-Last activity: 2026-02-03 — Completed 04-02-PLAN.md (Vitest test infrastructure)
+Last activity: 2026-02-03 — Completed 04-01-PLAN.md (@releaseglow/react README)
 
-Progress: [███████████░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 50% | Overall: ~88% complete
+Progress: [████████████░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 25% | Overall: ~84% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 13
 - Average duration: 3.1 min
-- Total execution time: 0.72 hours
+- Total execution time: 0.67 hours
 
 **By Phase:**
 
@@ -76,6 +76,8 @@ Recent decisions affecting current work:
 - showPopover gates on ref.current (03-04) — prevents positioning against null on first render; re-render after useEffect populates ref
 - useGlowDismiss is the sole public dismiss API (03-05) — useActiveFeature and useActiveFeatureContext remain internal; shields consumers from context shape
 - dismissCallback calls onDismiss() before setIsOpen(false) (03-05) — exclusion must persist before UI closes; ESC/click-outside already had correct ordering via onOpenChange
+- README section order locked per CONTEXT.md (04-01) — Mental Model before code, Customization before API Reference, Persistence Deep-Dive before FAQ
+- All README examples TypeScript-only (04-01) — no JS variants; consistent with library target audience
 - Per-package vitest.config.ts not root projects config (04-02) — preserves Turborepo task caching for test runs
 - globals: false in vitest config (04-02) — explicit imports align with esModuleInterop: false; consistent with rest of codebase
 - Explicit return types on renderWithProvider/renderHookWithProvider (04-02) — isolatedDeclarations requires all exported declarations to have portable types
@@ -94,7 +96,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-03T17:46:20Z (phase execution)
-Stopped at: Completed 04-02-PLAN.md (Vitest test infrastructure) — Phase 4 plan 2 of 4
+Last session: 2026-02-03 (phase 4 execution)
+Stopped at: Completed 04-01-PLAN.md (@releaseglow/react README) — Phase 4 plan 1 of 4
 Resume file: None
-Next: 04-03 (component/hook tests)
+Next: 04-02 through 04-04 (unit and integration tests)
