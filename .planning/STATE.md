@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 1 - Foundation & Build Infrastructure
+**Current focus:** Phase 2 - Core Provider & Target System
 
 ## Current Position
 
-Phase: 1 of 4 (Foundation & Build Infrastructure) ✓ VERIFIED
-Plan: 3/3 complete
-Status: Phase complete and verified (4/4 must-haves)
-Last activity: 2026-02-02 — Phase 1 verified and complete
+Phase: 2 of 4 (Core Provider & Target System)
+Plan: 1 of 3 complete
+Status: In progress
+Last activity: 2026-02-03 — Completed 02-01-PLAN.md (types + storage adapter)
 
-Progress: [███░░░░░░░] 100% (Phase 1) | Overall: 25% complete
+Progress: [███░░░░░░░] Phase 1 100% | Phase 2 33% | Overall: ~33% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 3.3 min
-- Total execution time: 0.17 hours
+- Total plans completed: 4
+- Average duration: 3.0 min
+- Total execution time: 0.20 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
+| 02-core-provider-target-system | 1 | 3min | 3.0min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3min), 01-02 (4min), 01-03 (3min)
-- Trend: Consistent velocity, Phase 1 complete
+- Last 5 plans: 01-01 (3min), 01-02 (4min), 01-03 (3min), 02-01 (3min)
+- Trend: Consistent ~3min velocity
 
 *Updated after each plan completion*
 
@@ -53,6 +54,9 @@ Recent decisions affecting current work:
 - Example app uses workspace:* (01-03) — enables hot reload development feedback with local packages
 - Changesets public access (01-03) — required for publishing scoped @releaseglow/* packages to npm
 - Size-limit per-package (01-03) — core 2KB + react 4.5KB enforces <5KB total constraint with headroom
+- React package owns its own FeatureConfig (02-01) — adds targetId; separate from core's stub FeatureConfig
+- Removed wildcard re-export of @releaseglow/core (02-01) — react index exports only what it owns
+- Provider accepts features[] array (02-01) — simpler DX than nested config object for <100 features
 
 ### Pending Todos
 
@@ -60,14 +64,11 @@ None yet.
 
 ### Blockers/Concerns
 
-**Phase 1 Complete:**
-- ✓ All deliverables met (monorepo, packages, example app, changesets, size-limit)
-- ✓ Bundle size monitoring in place (currently 50B + 71B = 121B gzipped)
-- Note: tsdown is v0.x but working well; monitor for stability issues in Phase 2
-
-**Phase 2 Architecture:**
-- SSR hydration compatibility — must defer localStorage reads to useEffect to avoid Next.js/Remix issues
+**Phase 2 In Progress:**
+- Plan 02 (ReleaseGlowProvider): Must wire onStorageError prop to LocalStorageAdapter constructor
+- Plan 02 (ReleaseGlowProvider): Must defer localStorage reads to useEffect for SSR safety
 - Memory leak prevention — all useEffect cleanup functions must disconnect observers and remove listeners
+- Stub components in index.ts (ReleaseGlowProvider, GlowTarget) must be replaced in Plans 02 and 03
 
 **Phase 3 Visual Complexity:**
 - Portal-based positioning edge cases — getBoundingClientRect may need additional handling for iframes, CSS transforms
@@ -75,7 +76,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-02 (phase execution)
-Stopped at: Phase 1 complete and verified (4/4 must-haves passed)
+Last session: 2026-02-03 (phase execution)
+Stopped at: Completed 02-01-PLAN.md (types + storage adapter)
 Resume file: None
-Next: Plan Phase 2 (Core Provider & Target System)
+Next: Execute 02-02-PLAN.md (ReleaseGlowProvider implementation)
