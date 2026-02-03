@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-02)
 ## Current Position
 
 Phase: 3 of 4 (Eligibility & Display Logic) — In progress
-Plan: 3 of 5 complete
+Plan: 4 of 5 complete
 Status: In progress
-Last activity: 2026-02-03 — Completed 03-03-PLAN.md (GlowPopover component)
+Last activity: 2026-02-03 — Completed 03-04-PLAN.md (GlowTarget enhancement)
 
-Progress: [████████░░] Phase 1 100% | Phase 2 100% | Phase 3 60% | Overall: ~70% complete
+Progress: [████████░░] Phase 1 100% | Phase 2 100% | Phase 3 80% | Overall: ~75% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: 3.3 min
-- Total execution time: 0.55 hours
+- Total plans completed: 11
+- Average duration: 3.2 min
+- Total execution time: 0.58 hours
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [████████░░] Phase 1 100% | Phase 2 100% | Phase 3
 |-------|-------|-------|----------|
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
 | 02-core-provider-target-system | 4 | 19min | 4.8min |
-| 03-eligibility-display-logic | 3 | 6min | 2.0min |
+| 03-eligibility-display-logic | 4 | 8min | 2.0min |
 
 **Recent Trend:**
-- Last 5 plans: 02-04 (8min), 03-01 (2min), 03-02 (2min), 03-03 (2min)
+- Last 5 plans: 02-04 (8min), 03-01 (2min), 03-02 (2min), 03-03 (2min), 03-04 (2min)
 - Trend: Phase 3 pure-auto tasks consistently 2min; 02-04 included human-verify pause
 
 *Updated after each plan completion*
@@ -70,6 +70,9 @@ Recent decisions affecting current work:
 - GlowPopover internal-only, not in public index.ts (03-03) — consumed by GlowTarget via direct import in Plan 04
 - GlowPopover dismiss flows through setIsOpen(false) → onOpenChange → onDismiss (03-03) — single dismiss path for ESC, click-outside, and user close button
 - strategy: 'fixed' required for portal-rendered popover (03-03) — document.body has no positioned ancestor
+- RenderPopoverProvider nested inside ActiveFeatureProvider (03-04) — matches data-flow direction; GlowTarget reads both contexts independently
+- GlowTarget highlight wrapper shares the ref div with target registration (03-04) — single DOM node toggles between display:contents (inactive) and real box (active + highlight)
+- showPopover gates on ref.current (03-04) — prevents positioning against null on first render; re-render after useEffect populates ref
 
 ### Pending Todos
 
@@ -86,7 +89,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-03T12:11:52Z (phase execution)
-Stopped at: Completed 03-03-PLAN.md (GlowPopover) — Phase 3 in progress (3/5 plans)
+Last session: 2026-02-03T12:16:44Z (phase execution)
+Stopped at: Completed 03-04-PLAN.md (GlowTarget enhancement) — Phase 3 in progress (4/5 plans)
 Resume file: None
-Next: 03-04-PLAN.md (GlowTarget — conditional popover + highlight rendering)
+Next: 03-05-PLAN.md (useGlowDismiss hook — public dismiss API)
