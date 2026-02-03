@@ -40,8 +40,10 @@ export class LocalStorageAdapter implements StorageAdapter {
       this.useFallback = true;
       this.fallbackStorage.set(key, value);
 
-      if (this.onError && error instanceof Error) {
-        this.onError(error);
+      // DOMException does not extend Error in all environments (e.g. jsdom).
+      // Normalise to Error so the callback signature is always satisfied.
+      if (this.onError) {
+        this.onError(error instanceof Error ? error : new Error(String(error)));
       }
     }
   }
