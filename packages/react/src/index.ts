@@ -17,13 +17,17 @@ export type {
 // Storage adapters
 export { LocalStorageAdapter } from './storage';
 
-// Placeholder React components (will be implemented in Plan 02)
-import type { ReactNode } from 'react';
-import type { ReleaseGlowProviderProps, GlowTargetProps } from './types';
+// Components
+export { ReleaseGlowProvider } from './components';
 
-export function ReleaseGlowProvider({ children }: ReleaseGlowProviderProps): ReactNode {
-  return children;
-}
+// Hooks
+export { useGlowTargets, useTargetsDispatch } from './contexts/TargetsContext';
+export { useGlowExclusions } from './contexts/ExclusionsContext';
+export { useFeatures } from './contexts/FeaturesContext';
+
+// Placeholder GlowTarget (will be implemented in Plan 03)
+import type { ReactNode } from 'react';
+import type { GlowTargetProps } from './types';
 
 export function GlowTarget({ children }: GlowTargetProps): ReactNode {
   return children;
