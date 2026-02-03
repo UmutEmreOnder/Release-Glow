@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation & Build Infrastructure** - Project scaffolding, build tooling, and distribution setup
 - [x] **Phase 2: Core Provider & Target System** - Provider-based architecture with target registration and persistence
 - [x] **Phase 3: Eligibility & Display Logic** - Feature eligibility checking and overlay rendering
-- [ ] **Phase 4: Documentation & Testing** - README, unit tests, and examples
+- [x] **Phase 4: Documentation & Testing** - README, unit tests, and examples
 
 ## Phase Details
 
@@ -87,10 +87,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — README documentation (badges, mental model, quickstart, API reference, FAQ)
-- [ ] 04-02-PLAN.md — Test infrastructure setup (Vitest, jest-dom, helpers)
-- [ ] 04-03-PLAN.md — Eligibility and target matching tests
-- [ ] 04-04-PLAN.md — Exclusions and dismiss paths tests
+- [x] 04-01-PLAN.md — README documentation (badges, mental model, quickstart, API reference, FAQ)
+- [x] 04-02-PLAN.md — Test infrastructure setup (Vitest, jest-dom, helpers)
+- [x] 04-03-PLAN.md — Eligibility and target matching tests
+- [x] 04-04-PLAN.md — Exclusions and dismiss paths tests
 
 ## Progress
 
@@ -102,4 +102,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Build Infrastructure | 3/3 | ✓ Complete | 2026-02-02 |
 | 2. Core Provider & Target System | 4/4 | ✓ Complete | 2026-02-03 |
 | 3. Eligibility & Display Logic | 5/5 | ✓ Complete | 2026-02-03 |
-| 4. Documentation & Testing | 0/4 | Ready | - |
+| 4. Documentation & Testing | 4/4 | ✓ Complete | 2026-02-04 |

@@ -104,4 +104,4 @@ None yet.
 Last session: 2026-02-04 (phase 4 execution)
 Stopped at: Completed 04-04-PLAN.md (exclusion persistence and dismiss path tests) — Phase 4 plan 4 of 4
 Resume file: None
-Next: All plans complete. Project ready for release.
+Next: Milestone audit (`/gsd:audit-milestone`)
