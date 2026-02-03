@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 2 - Core Provider & Target System
+**Current focus:** Phase 3 - Eligibility & Display Logic
 
 ## Current Position
 
-Phase: 2 of 4 (Core Provider & Target System) — COMPLETE
-Plan: 4 of 4 complete
-Status: Phase 2 complete
-Last activity: 2026-02-03 — Completed 02-04-PLAN.md (example integration + human-verify)
+Phase: 3 of 4 (Eligibility & Display Logic) — In progress
+Plan: 1 of 5 complete
+Status: In progress
+Last activity: 2026-02-03 — Completed 03-01-PLAN.md (types and dependency setup)
 
-Progress: [██████░░░░] Phase 1 100% | Phase 2 100% | Overall: ~50% complete
+Progress: [███████░░░] Phase 1 100% | Phase 2 100% | Phase 3 20% | Overall: ~60% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 3.6 min
-- Total execution time: 0.42 hours
+- Total plans completed: 8
+- Average duration: 3.5 min
+- Total execution time: 0.47 hours
 
 **By Phase:**
 
@@ -29,10 +29,11 @@ Progress: [██████░░░░] Phase 1 100% | Phase 2 100% | Overall
 |-------|-------|-------|----------|
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
 | 02-core-provider-target-system | 4 | 19min | 4.8min |
+| 03-eligibility-display-logic | 1 | 2min | 2.0min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (3min), 02-02 (4min), 02-03 (4min), 02-04 (8min)
-- Trend: Consistent ~3-4min auto tasks; 02-04 included human-verify pause
+- Last 5 plans: 02-02 (4min), 02-03 (4min), 02-04 (8min), 03-01 (2min)
+- Trend: Consistent ~3-4min auto tasks; 02-04 included human-verify pause; 03-01 was pure type/dep work (fast)
 
 *Updated after each plan completion*
 
@@ -63,6 +64,7 @@ Recent decisions affecting current work:
 - GlowTarget uses display:contents wrapper div (02-03) — captures ref without affecting flex/grid layouts
 - index.ts exports components via direct paths not barrel (02-03) — explicit origins, avoids parallel-edit ambiguity
 - Demo app removes SVG/CSS imports, uses styled span for vite-logo target (02-04) — assets absent from demo; keeps app self-contained and build-passing
+- CSSProperties as named import not React.CSSProperties (03-01) — consistent with esModuleInterop: false convention
 
 ### Pending Todos
 
@@ -80,6 +82,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-03 (phase execution)
-Stopped at: Completed 02-04-PLAN.md (example integration) — Phase 2 fully complete (4/4 plans)
+Stopped at: Completed 03-01-PLAN.md (types and dependency setup) — Phase 3 in progress (1/5 plans)
 Resume file: None
-Next: Phase 3 (eligibility checking and overlay rendering)
+Next: 03-02-PLAN.md (active feature derivation — useActiveFeature hook, ActiveFeatureContext)
