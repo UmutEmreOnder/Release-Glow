@@ -3,16 +3,16 @@
 ## v1 Requirements
 
 ### Configuration & Architecture
-- [ ] **ARCH-01**: Provider-based architecture initialized at app root (`<ReleaseGlowProvider>`)
-- [ ] **ARCH-02**: Config-driven feature definition (features defined in config object, not imperative API)
+- [x] **ARCH-01**: Provider-based architecture initialized at app root (`<ReleaseGlowProvider>`)
+- [x] **ARCH-02**: Config-driven feature definition (features defined in config object, not imperative API)
 - [x] **ARCH-03**: TypeScript implementation with strict mode
 - [x] **ARCH-04**: TypeScript types exported for all public APIs (ReleaseGlowConfig, FeatureItem, etc.)
 
 ### Target Registration
-- [ ] **TARGET-01**: GlowTarget wrapper component for registering UI targets
-- [ ] **TARGET-02**: Target registration via target ID (string identifier, not CSS selector)
-- [ ] **TARGET-03**: Provider tracks registered targets (mount/unmount lifecycle)
-- [ ] **TARGET-04**: Graceful handling when target not rendered (no errors, silently skip)
+- [x] **TARGET-01**: GlowTarget wrapper component for registering UI targets
+- [x] **TARGET-02**: Target registration via target ID (string identifier, not CSS selector)
+- [x] **TARGET-03**: Provider tracks registered targets (mount/unmount lifecycle)
+- [x] **TARGET-04**: Graceful handling when target not rendered (no errors, silently skip)
 
 ### Eligibility Engine
 - [ ] **ELIG-01**: Check if feature is active for current release (via activeFeatureIds config)
@@ -22,11 +22,11 @@
 - [ ] **ELIG-05**: Skip feature silently if any eligibility check fails
 
 ### Persistence & Exclusion
-- [ ] **PERSIST-01**: localStorage-based exclusion by default (key: `releaseglow:<userId | "anon">`)
-- [ ] **PERSIST-02**: Storage-agnostic architecture (customizable via config.exclusion)
-- [ ] **PERSIST-03**: Version-scoped exclusion (store `featureId@version`, not just `featureId`)
-- [ ] **PERSIST-04**: Re-highlight feature if version changes (even if previously dismissed)
-- [ ] **PERSIST-05**: Fallback to in-memory storage if localStorage unavailable (QuotaExceededError, disabled)
+- [x] **PERSIST-01**: localStorage-based exclusion by default (key: `releaseglow:<userId | "anon">`)
+- [x] **PERSIST-02**: Storage-agnostic architecture (customizable via config.exclusion)
+- [x] **PERSIST-03**: Version-scoped exclusion (store `featureId@version`, not just `featureId`)
+- [x] **PERSIST-04**: Re-highlight feature if version changes (even if previously dismissed)
+- [x] **PERSIST-05**: Fallback to in-memory storage if localStorage unavailable (QuotaExceededError, disabled)
 - [ ] **PERSIST-06**: Exclusion on dismissal (mark feature as seen when user dismisses)
 
 ### Display & Highlighting
@@ -96,24 +96,24 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ARCH-01 | Phase 2 | Pending |
-| ARCH-02 | Phase 2 | Pending |
+| ARCH-01 | Phase 2 | Complete |
+| ARCH-02 | Phase 2 | Complete |
 | ARCH-03 | Phase 1 | Complete |
 | ARCH-04 | Phase 1 | Complete |
-| TARGET-01 | Phase 2 | Pending |
-| TARGET-02 | Phase 2 | Pending |
-| TARGET-03 | Phase 2 | Pending |
-| TARGET-04 | Phase 2 | Pending |
+| TARGET-01 | Phase 2 | Complete |
+| TARGET-02 | Phase 2 | Complete |
+| TARGET-03 | Phase 2 | Complete |
+| TARGET-04 | Phase 2 | Complete |
 | ELIG-01 | Phase 3 | Pending |
 | ELIG-02 | Phase 3 | Pending |
 | ELIG-03 | Phase 3 | Pending |
 | ELIG-04 | Phase 3 | Pending |
 | ELIG-05 | Phase 3 | Pending |
-| PERSIST-01 | Phase 2 | Pending |
-| PERSIST-02 | Phase 2 | Pending |
-| PERSIST-03 | Phase 2 | Pending |
-| PERSIST-04 | Phase 2 | Pending |
-| PERSIST-05 | Phase 2 | Pending |
+| PERSIST-01 | Phase 2 | Complete |
+| PERSIST-02 | Phase 2 | Complete |
+| PERSIST-03 | Phase 2 | Complete |
+| PERSIST-04 | Phase 2 | Complete |
+| PERSIST-05 | Phase 2 | Complete |
 | PERSIST-06 | Phase 3 | Pending |
 | DISPLAY-01 | Phase 3 | Pending |
 | DISPLAY-02 | Phase 3 | Pending |
@@ -134,4 +134,4 @@
 
 ---
 
-*Last updated: 2026-02-02 after Phase 1 completion*
+*Last updated: 2026-02-03 after Phase 2 completion*

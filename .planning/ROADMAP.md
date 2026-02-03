@@ -13,7 +13,7 @@ ReleaseGlow v0.1 delivers a production-ready React library for contextual featur
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Build Infrastructure** - Project scaffolding, build tooling, and distribution setup
-- [ ] **Phase 2: Core Provider & Target System** - Provider-based architecture with target registration and persistence
+- [x] **Phase 2: Core Provider & Target System** - Provider-based architecture with target registration and persistence
 - [ ] **Phase 3: Eligibility & Display Logic** - Feature eligibility checking and overlay rendering
 - [ ] **Phase 4: Documentation & Testing** - README, unit tests, and examples
 
@@ -48,10 +48,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Types and storage adapter (StorageAdapter interface, LocalStorageAdapter with fallback)
-- [ ] 02-02-PLAN.md — Contexts and provider (TargetsContext, ExclusionsContext, ReleaseGlowProvider)
-- [ ] 02-03-PLAN.md — GlowTarget component (target registration wrapper with useEffect lifecycle)
-- [ ] 02-04-PLAN.md — Example integration (demo app with provider and verification)
+- [x] 02-01-PLAN.md — Types and storage adapter (StorageAdapter interface, LocalStorageAdapter with fallback)
+- [x] 02-02-PLAN.md — Contexts and provider (TargetsContext, ExclusionsContext, ReleaseGlowProvider)
+- [x] 02-03-PLAN.md — GlowTarget component (target registration wrapper with useEffect lifecycle)
+- [x] 02-04-PLAN.md — Example integration (demo app with provider and verification)
 
 ### Phase 3: Eligibility & Display Logic
 **Goal**: Eligible features are highlighted with dismissible overlays at target locations
@@ -93,6 +93,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Build Infrastructure | 3/3 | ✓ Complete | 2026-02-02 |
-| 2. Core Provider & Target System | 0/4 | Not started | - |
+| 2. Core Provider & Target System | 4/4 | ✓ Complete | 2026-02-03 |
 | 3. Eligibility & Display Logic | 0/TBD | Not started | - |
 | 4. Documentation & Testing | 0/TBD | Not started | - |
