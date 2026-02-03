@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 4 - Documentation & Testing
+**Current focus:** Phase 4 - Documentation & Testing — COMPLETE
 
 ## Current Position
 
-Phase: 4 of 4 (Documentation & Testing) — In progress
-Plan: 3 of 4 complete
-Status: In progress
-Last activity: 2026-02-04 — Completed 04-03-PLAN.md (eligibility and target matching tests)
+Phase: 4 of 4 (Documentation & Testing) — Complete
+Plan: 4 of 4 complete
+Status: All phases complete
+Last activity: 2026-02-04 — Completed 04-04-PLAN.md (exclusion persistence and dismiss path tests)
 
-Progress: [███████████████░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 75% | Overall: ~94% complete
+Progress: [████████████████] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Overall: 100% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
-- Average duration: 3.1 min
-- Total execution time: 0.77 hours
+- Total plans completed: 16
+- Average duration: 3.2 min
+- Total execution time: 0.85 hours
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [███████████████░] Phase 1 100% | Phas
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
 | 02-core-provider-target-system | 4 | 19min | 4.8min |
 | 03-eligibility-display-logic | 5 | 12min | 2.4min |
-| 04-documentation-testing | 3 (of 4) | 9min | 3.0min |
+| 04-documentation-testing | 4 | 14min | 3.5min |
 
 **Recent Trend:**
-- Last 5 plans: 03-05 (4min), 04-01 (3min), 04-02 (3min), 04-03 (3min)
-- Trend: Phase 4 test plans stable at 3min; portal-DOM scoping fix resolved without duration impact
+- Last 5 plans: 04-01 (3min), 04-02 (3min), 04-03 (3min), 04-04 (5min)
+- Trend: Phase 4 test plans stable at 3-5min; 04-04 slightly longer due to jsdom localStorage mocking investigation
 
 *Updated after each plan completion*
 
@@ -83,6 +83,10 @@ Recent decisions affecting current work:
 - Explicit return types on renderWithProvider/renderHookWithProvider (04-02) — isolatedDeclarations requires all exported declarations to have portable types
 - TargetsReader snapshot harness over renderHook (04-03) — renderHook stale state after async context updates; render-time assignment to mutable object gives assertions the live Map
 - Dismiss button scoped via parentElement + within (04-03) — portal popovers from prior tests persist in document.body; getByText is ambiguous without subtree scoping
+- afterEach(cleanup) required for portal leak isolation (04-04) — createPortal appends outside render container; RTL auto-cleanup misses portal siblings
+- Storage.prototype.setItem spy over localStorage instance override (04-04) — jsdom Storage does not honour Object.defineProperty or vi.spyOn on the instance; prototype is the dispatch target
+- DOMException normalised to Error in LocalStorageAdapter (04-04) — jsdom DOMException does not extend Error; onError callback was silently dropped; production browsers unaffected
+- fireEvent.pointerDown for floating-ui outsidePress (04-04) — useDismiss defaults outsidePressEvent to pointerdown, not mousedown
 
 ### Pending Todos
 
@@ -90,15 +94,14 @@ None yet.
 
 ### Blockers/Concerns
 
-**Phase 4 in progress — eligibility and target-matching tests complete, one plan remaining.**
+**All phases complete. 21 tests passing across 4 test files.**
 
-- Portal popovers persist in document.body across test boundaries — scope queries via `within` on a known ancestor (pattern established in 04-03)
-- Portal-based positioning edge cases (iframes, CSS transforms) remain a concern for integration testing
-- Z-index stacking contexts — Portal to document.body avoids most issues; test thoroughly in 04-04
+- No blockers. Full test suite green.
+- Known jsdom quirks documented in 04-04 decisions (localStorage mocking, DOMException, pointerdown).
 
 ## Session Continuity
 
 Last session: 2026-02-04 (phase 4 execution)
-Stopped at: Completed 04-03-PLAN.md (eligibility and target matching tests) — Phase 4 plan 3 of 4
+Stopped at: Completed 04-04-PLAN.md (exclusion persistence and dismiss path tests) — Phase 4 plan 4 of 4
 Resume file: None
-Next: 04-04 (final integration / dismiss tests)
+Next: All plans complete. Project ready for release.
