@@ -12,6 +12,8 @@ export type {
   StorageAdapter,
   ReleaseGlowProviderProps,
   GlowTargetProps,
+  RenderPopoverProps,
+  Placement,
 } from './types';
 
 // Storage adapters
