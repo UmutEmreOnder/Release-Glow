@@ -42,6 +42,7 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
+    "@floating-ui/react": "^0.27.17",
     "@releaseglow/core": "workspace:*"
   },
   "devDependencies": {
