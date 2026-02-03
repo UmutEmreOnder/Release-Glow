@@ -64,10 +64,14 @@ Plans:
   4. After dismissal, feature never appears again (exclusion persisted)
   5. Only one feature highlights at a time (single-feature display mode)
   6. If custom eligibility rules are provided in config, they gate feature display correctly
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] TBD
+- [ ] 03-01-PLAN.md — Types and dependency setup (@floating-ui/react, extended FeatureConfig, new props)
+- [ ] 03-02-PLAN.md — Active feature derivation (useActiveFeature hook, ActiveFeatureContext)
+- [ ] 03-03-PLAN.md — GlowPopover component (Portal rendering, Floating UI positioning, dismiss interactions)
+- [ ] 03-04-PLAN.md — GlowTarget enhancement (highlight wrapper, popover integration, renderPopover)
+- [ ] 03-05-PLAN.md — Public API and verification (useGlowDismiss hook, demo integration, human-verify)
 
 ### Phase 4: Documentation & Testing
 **Goal**: Library is documented, tested, and ready for external developers to integrate
@@ -94,5 +98,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Build Infrastructure | 3/3 | ✓ Complete | 2026-02-02 |
 | 2. Core Provider & Target System | 4/4 | ✓ Complete | 2026-02-03 |
-| 3. Eligibility & Display Logic | 0/TBD | Not started | - |
+| 3. Eligibility & Display Logic | 0/5 | Not started | - |
 | 4. Documentation & Testing | 0/TBD | Not started | - |
