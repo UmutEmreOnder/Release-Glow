@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 3 - Eligibility & Display Logic
+**Current focus:** Phase 4 - Documentation & Testing
 
 ## Current Position
 
-Phase: 3 of 4 (Eligibility & Display Logic) — Complete
-Plan: 5 of 5 complete
-Status: Phase 3 complete
-Last activity: 2026-02-03 — Completed 03-05-PLAN.md (useGlowDismiss hook and public API)
+Phase: 4 of 4 (Documentation & Testing) — In progress
+Plan: 2 of 4 complete
+Status: In progress
+Last activity: 2026-02-03 — Completed 04-02-PLAN.md (Vitest test infrastructure)
 
-Progress: [██████████░░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Overall: ~80% complete
+Progress: [███████████░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 50% | Overall: ~88% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 3.2 min
-- Total execution time: 0.63 hours
+- Total plans completed: 14
+- Average duration: 3.1 min
+- Total execution time: 0.72 hours
 
 **By Phase:**
 
@@ -30,10 +30,11 @@ Progress: [██████████░░░░] Phase 1 100% | Phase 2 10
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
 | 02-core-provider-target-system | 4 | 19min | 4.8min |
 | 03-eligibility-display-logic | 5 | 12min | 2.4min |
+| 04-documentation-testing | 2 (of 4) | 6min | 3.0min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (2min), 03-02 (2min), 03-03 (2min), 03-04 (2min), 03-05 (4min)
-- Trend: Phase 3 pure-auto tasks consistently 2min; 03-05 included human-verify checkpoint pause
+- Last 5 plans: 03-03 (2min), 03-04 (2min), 03-05 (4min), 04-01 (3min), 04-02 (3min)
+- Trend: Phase 4 infra tasks stable at 3min; pnpm install adds ~8s overhead on first test-dep plan
 
 *Updated after each plan completion*
 
@@ -75,6 +76,9 @@ Recent decisions affecting current work:
 - showPopover gates on ref.current (03-04) — prevents positioning against null on first render; re-render after useEffect populates ref
 - useGlowDismiss is the sole public dismiss API (03-05) — useActiveFeature and useActiveFeatureContext remain internal; shields consumers from context shape
 - dismissCallback calls onDismiss() before setIsOpen(false) (03-05) — exclusion must persist before UI closes; ESC/click-outside already had correct ordering via onOpenChange
+- Per-package vitest.config.ts not root projects config (04-02) — preserves Turborepo task caching for test runs
+- globals: false in vitest config (04-02) — explicit imports align with esModuleInterop: false; consistent with rest of codebase
+- Explicit return types on renderWithProvider/renderHookWithProvider (04-02) — isolatedDeclarations requires all exported declarations to have portable types
 
 ### Pending Todos
 
@@ -82,16 +86,15 @@ None yet.
 
 ### Blockers/Concerns
 
-**Phase 3 Complete — no open blockers.**
+**Phase 4 in progress — test infrastructure complete, test files pending.**
 
-- Full eligibility-display-dismiss loop is human-verified and closed
-- All three dismiss paths (button, ESC, click-outside) persist exclusions to localStorage
-- Portal-based positioning edge cases (iframes, CSS transforms) remain a concern for Phase 4 integration testing
-- Z-index stacking contexts — Portal to document.body avoids most issues; test thoroughly in Phase 4
+- Test helpers (renderWithProvider, MockStorageAdapter) are ready; plans 04-03 and 04-04 consume them directly
+- Portal-based positioning edge cases (iframes, CSS transforms) remain a concern for integration testing
+- Z-index stacking contexts — Portal to document.body avoids most issues; test thoroughly in remaining plans
 
 ## Session Continuity
 
-Last session: 2026-02-03T12:20:44Z (phase execution)
-Stopped at: Completed 03-05-PLAN.md (useGlowDismiss hook) — Phase 3 complete (5/5 plans)
+Last session: 2026-02-03T17:46:20Z (phase execution)
+Stopped at: Completed 04-02-PLAN.md (Vitest test infrastructure) — Phase 4 plan 2 of 4
 Resume file: None
-Next: Phase 4 planning and execution
+Next: 04-03 (component/hook tests)
