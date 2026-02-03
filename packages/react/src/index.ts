@@ -27,3 +27,4 @@ export { GlowTarget } from './components/GlowTarget';
 export { useGlowTargets, useTargetsDispatch } from './contexts/TargetsContext';
 export { useGlowExclusions } from './contexts/ExclusionsContext';
 export { useFeatures } from './contexts/FeaturesContext';
+export { useGlowDismiss } from './hooks/useGlowDismiss';
