@@ -4,6 +4,7 @@ import { TargetsProvider } from '../contexts/TargetsContext';
 import { ExclusionsProvider } from '../contexts/ExclusionsContext';
 import { FeaturesProvider } from '../contexts/FeaturesContext';
 import { ActiveFeatureProvider } from '../contexts/ActiveFeatureContext';
+import { RenderPopoverProvider } from '../contexts/RenderPopoverContext';
 
 // Bundler-replaced global — avoid pulling in @types/node for a browser library
 declare const process: { env: { NODE_ENV: string } };
@@ -27,7 +28,7 @@ export function ReleaseGlowProvider({
   features,
   storageAdapter,
   onStorageError,
-  renderPopover: _renderPopover, // accepted; wired via RenderPopoverContext in Plan 04
+  renderPopover,
 }: ReleaseGlowProviderProps): ReactNode {
   const isFirstMount = useRef(true);
 
@@ -60,7 +61,9 @@ export function ReleaseGlowProvider({
           onStorageError={onStorageError}
         >
           <ActiveFeatureProvider>
-            {children}
+            <RenderPopoverProvider renderPopover={renderPopover}>
+              {children}
+            </RenderPopoverProvider>
           </ActiveFeatureProvider>
         </ExclusionsProvider>
       </TargetsProvider>
