@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-02)
 ## Current Position
 
 Phase: 2 of 4 (Core Provider & Target System)
-Plan: 1 of 3 complete
+Plan: 2 of 3 complete (02-02 and 02-03 executing in parallel; 02-02 done)
 Status: In progress
-Last activity: 2026-02-03 — Completed 02-01-PLAN.md (types + storage adapter)
+Last activity: 2026-02-03 — Completed 02-02-PLAN.md (context infrastructure + provider)
 
-Progress: [███░░░░░░░] Phase 1 100% | Phase 2 33% | Overall: ~33% complete
+Progress: [████░░░░░░] Phase 1 100% | Phase 2 67% | Overall: ~42% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 3.0 min
-- Total execution time: 0.20 hours
+- Total plans completed: 5
+- Average duration: 3.2 min
+- Total execution time: 0.27 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
-| 02-core-provider-target-system | 1 | 3min | 3.0min |
+| 02-core-provider-target-system | 2 | 7min | 3.5min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3min), 01-02 (4min), 01-03 (3min), 02-01 (3min)
-- Trend: Consistent ~3min velocity
+- Last 5 plans: 01-02 (4min), 01-03 (3min), 02-01 (3min), 02-02 (4min)
+- Trend: Consistent ~3-4min velocity
 
 *Updated after each plan completion*
 
@@ -57,6 +57,9 @@ Recent decisions affecting current work:
 - React package owns its own FeatureConfig (02-01) — adds targetId; separate from core's stub FeatureConfig
 - Removed wildcard re-export of @releaseglow/core (02-01) — react index exports only what it owns
 - Provider accepts features[] array (02-01) — simpler DX than nested config object for <100 features
+- Split state/dispatch context for Targets (02-02) — dispatch consumers never re-render on target Map changes
+- useMemo-stabilized adapter in ExclusionsProvider (02-02) — inline creation causes infinite useEffect loop
+- Declare process.env.NODE_ENV locally per-file (02-02) — avoids @types/node in browser library
 
 ### Pending Todos
 
@@ -65,10 +68,10 @@ None yet.
 ### Blockers/Concerns
 
 **Phase 2 In Progress:**
-- Plan 02 (ReleaseGlowProvider): Must wire onStorageError prop to LocalStorageAdapter constructor
-- Plan 02 (ReleaseGlowProvider): Must defer localStorage reads to useEffect for SSR safety
+- Plan 03 (GlowTarget): Must register/unregister DOM elements via useTargetsDispatch in useEffect with cleanup
 - Memory leak prevention — all useEffect cleanup functions must disconnect observers and remove listeners
-- Stub components in index.ts (ReleaseGlowProvider, GlowTarget) must be replaced in Plans 02 and 03
+- ReleaseGlowProvider stub replaced (02-02 done); GlowTarget stub will be replaced by Plan 03
+- Parallel execution note: 02-03 modifies index.ts and components/index.ts; coordinate carefully
 
 **Phase 3 Visual Complexity:**
 - Portal-based positioning edge cases — getBoundingClientRect may need additional handling for iframes, CSS transforms
@@ -77,6 +80,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-03 (phase execution)
-Stopped at: Completed 02-01-PLAN.md (types + storage adapter)
+Stopped at: Completed 02-02-PLAN.md (context infrastructure + provider)
 Resume file: None
-Next: Execute 02-02-PLAN.md (ReleaseGlowProvider implementation)
+Next: Execute 02-03-PLAN.md (GlowTarget component) — may already be in progress in parallel
