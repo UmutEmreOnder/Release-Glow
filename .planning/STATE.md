@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 4 - Documentation & Testing — COMPLETE
+**Current focus:** Phase 5 - Critical Fix & Dead Code Cleanup — Pending
 
 ## Current Position
 
-Phase: 4 of 4 (Documentation & Testing) — Complete
-Plan: 4 of 4 complete
-Status: All phases complete
-Last activity: 2026-02-04 — Completed 04-04-PLAN.md (exclusion persistence and dismiss path tests)
+Phase: 5 of 7 (Critical Fix & Dead Code Cleanup) — Pending
+Plan: 0 of 1
+Status: Gap closure phases added; awaiting plan for Phase 5
+Last activity: 2026-02-04 — Added Phases 5-7 from milestone audit gap closure
 
-Progress: [████████████████] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Overall: 100% complete
+Progress: [████████████████░░░░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 0% | Phase 6 0% | Phase 7 0% | Overall: 57% complete
 
 ## Performance Metrics
 
@@ -94,14 +94,13 @@ None yet.
 
 ### Blockers/Concerns
 
-**All phases complete. 21 tests passing across 4 test files.**
-
-- No blockers. Full test suite green.
-- Known jsdom quirks documented in 04-04 decisions (localStorage mocking, DOMException, pointerdown).
+- Phase 5 is the release-blocker (README sentinel mismatch breaks custom StorageAdapter interop).
+- Phases 6-7 are tech-debt closure; non-blocking but required before milestone sign-off.
+- 21 tests passing across 4 test files. Known jsdom quirks documented in 04-04 decisions.
 
 ## Session Continuity
 
-Last session: 2026-02-04 (phase 4 execution)
-Stopped at: Completed 04-04-PLAN.md (exclusion persistence and dismiss path tests) — Phase 4 plan 4 of 4
+Last session: 2026-02-04 (gap closure planning)
+Stopped at: Added Phases 5-7 from milestone audit results
 Resume file: None
-Next: Milestone audit (`/gsd:audit-milestone`)
+Next: Plan Phase 5 (`/gsd:plan-phase 5`)

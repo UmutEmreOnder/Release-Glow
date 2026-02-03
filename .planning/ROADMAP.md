@@ -16,6 +16,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Core Provider & Target System** - Provider-based architecture with target registration and persistence
 - [x] **Phase 3: Eligibility & Display Logic** - Feature eligibility checking and overlay rendering
 - [x] **Phase 4: Documentation & Testing** - README, unit tests, and examples
+- [ ] **Phase 5: Critical Fix & Dead Code Cleanup** - README sentinel fix, orphaned exports and dead file removal
+- [ ] **Phase 6: onDismiss Double-Fire Fix & Test Coverage** - Bug fix and missing test coverage for dismiss path and GlowTarget props
+- [ ] **Phase 7: Public API Documentation** - Document all public hooks in README API Reference
 
 ## Phase Details
 
@@ -92,10 +95,54 @@ Plans:
 - [x] 04-03-PLAN.md — Eligibility and target matching tests
 - [x] 04-04-PLAN.md — Exclusions and dismiss paths tests
 
+### Phase 5: Critical Fix & Dead Code Cleanup
+**Goal**: Release-blocker README bug is fixed and all orphaned/dead code is removed
+**Depends on**: Phase 4
+**Gap Closure**: Closes integration gap (storage sentinel mismatch); closes 3 tech-debt cleanup items
+**Success Criteria** (what must be TRUE):
+  1. README storage sentinel documents the value `"true"` — matches what ExclusionsContext writes and checks
+  2. `createConfig` and `ReleaseGlowConfig` are removed from `@releaseglow/core` exports (and source if unused internally)
+  3. `VERSION` re-export is removed from `packages/react/src/index.ts`
+  4. `examples/demo-app/src/features.ts` is deleted
+  5. Build and tests still pass after all removals
+**Plans**: 1 plan
+
+Plans:
+- [ ] 05-01-PLAN.md — README sentinel fix, orphan removal, dead file deletion
+
+### Phase 6: onDismiss Double-Fire Fix & Test Coverage
+**Goal**: The observable onDismiss double-fire bug is fixed and all identified test gaps are covered
+**Depends on**: Phase 5
+**Gap Closure**: Closes 5 tech-debt items (double-fire bug + 4 test coverage gaps)
+**Success Criteria** (what must be TRUE):
+  1. Close-button dismiss fires `onDismiss` exactly once (same as ESC and click-outside paths)
+  2. Test asserts `onDismiss` call count is 1
+  3. `useGlowDismiss` has its own unit test exercising programmatic dismiss
+  4. `showMessage={false}` and `highlight={false}` GlowTarget props are covered by tests
+  5. Dynamic `isEligible` closure (state-dependent without features re-reference) has a regression test
+  6. All 21+ tests pass
+**Plans**: 1 plan
+
+Plans:
+- [ ] 06-01-PLAN.md — GlowPopover dismissCallback fix, onDismiss assert, useGlowDismiss test, prop and isEligible tests
+
+### Phase 7: Public API Documentation
+**Goal**: Every symbol in the public index.ts has a corresponding entry in the README API Reference
+**Depends on**: Phase 6
+**Gap Closure**: Closes 1 tech-debt item (undocumented public hooks)
+**Success Criteria** (what must be TRUE):
+  1. `useGlowDismiss` has an API Reference table entry in README
+  2. Each of `useGlowTargets`, `useTargetsDispatch`, `useGlowExclusions`, `useFeatures` is either documented in the API Reference table or explicitly removed from the public export if truly internal-only
+  3. No exported symbol in `packages/react/src/index.ts` lacks documentation or an explicit internal-only decision
+**Plans**: 1 plan
+
+Plans:
+- [ ] 07-01-PLAN.md — Audit index.ts exports, document or remove each public hook in README
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -103,3 +150,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Core Provider & Target System | 4/4 | ✓ Complete | 2026-02-03 |
 | 3. Eligibility & Display Logic | 5/5 | ✓ Complete | 2026-02-03 |
 | 4. Documentation & Testing | 4/4 | ✓ Complete | 2026-02-04 |
+| 5. Critical Fix & Dead Code Cleanup | 0/1 | Pending | — |
+| 6. onDismiss Double-Fire Fix & Test Coverage | 0/1 | Pending | — |
+| 7. Public API Documentation | 0/1 | Pending | — |
