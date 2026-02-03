@@ -84,10 +84,13 @@ Plans:
   4. Eligibility logic unit tests pass (feature active, target mounted, not dismissed, custom rules)
   5. Exclusion/persistence unit tests pass (localStorage write, version-scoped keys, fallback)
   6. Target matching unit tests pass (registration, unregistration, lifecycle)
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] TBD
+- [ ] 04-01-PLAN.md — README documentation (badges, mental model, quickstart, API reference, FAQ)
+- [ ] 04-02-PLAN.md — Test infrastructure setup (Vitest, jest-dom, helpers)
+- [ ] 04-03-PLAN.md — Eligibility and target matching tests
+- [ ] 04-04-PLAN.md — Exclusions and dismiss paths tests
 
 ## Progress
 
@@ -99,4 +102,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Build Infrastructure | 3/3 | ✓ Complete | 2026-02-02 |
 | 2. Core Provider & Target System | 4/4 | ✓ Complete | 2026-02-03 |
 | 3. Eligibility & Display Logic | 5/5 | ✓ Complete | 2026-02-03 |
-| 4. Documentation & Testing | 0/TBD | Not started | - |
+| 4. Documentation & Testing | 0/4 | Ready | - |
