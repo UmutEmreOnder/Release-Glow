@@ -9,29 +9,29 @@ See: .planning/PROJECT.md (updated 2026-02-02)
 
 ## Current Position
 
-Phase: 2 of 4 (Core Provider & Target System)
-Plan: 2 of 3 complete (02-02 and 02-03 executing in parallel; 02-02 done)
-Status: In progress
-Last activity: 2026-02-03 — Completed 02-02-PLAN.md (context infrastructure + provider)
+Phase: 2 of 4 (Core Provider & Target System) — COMPLETE
+Plan: 3 of 3 complete
+Status: Phase 2 complete
+Last activity: 2026-02-03 — Completed 02-03-PLAN.md (GlowTarget component)
 
-Progress: [████░░░░░░] Phase 1 100% | Phase 2 67% | Overall: ~42% complete
+Progress: [██████░░░░] Phase 1 100% | Phase 2 100% | Overall: ~50% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 3.2 min
-- Total execution time: 0.27 hours
+- Total plans completed: 6
+- Average duration: 3.3 min
+- Total execution time: 0.33 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
-| 02-core-provider-target-system | 2 | 7min | 3.5min |
+| 02-core-provider-target-system | 3 | 11min | 3.7min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (4min), 01-03 (3min), 02-01 (3min), 02-02 (4min)
+- Last 5 plans: 01-03 (3min), 02-01 (3min), 02-02 (4min), 02-03 (4min)
 - Trend: Consistent ~3-4min velocity
 
 *Updated after each plan completion*
@@ -60,6 +60,8 @@ Recent decisions affecting current work:
 - Split state/dispatch context for Targets (02-02) — dispatch consumers never re-render on target Map changes
 - useMemo-stabilized adapter in ExclusionsProvider (02-02) — inline creation causes infinite useEffect loop
 - Declare process.env.NODE_ENV locally per-file (02-02) — avoids @types/node in browser library
+- GlowTarget uses display:contents wrapper div (02-03) — captures ref without affecting flex/grid layouts
+- index.ts exports components via direct paths not barrel (02-03) — explicit origins, avoids parallel-edit ambiguity
 
 ### Pending Todos
 
@@ -67,19 +69,16 @@ None yet.
 
 ### Blockers/Concerns
 
-**Phase 2 In Progress:**
-- Plan 03 (GlowTarget): Must register/unregister DOM elements via useTargetsDispatch in useEffect with cleanup
-- Memory leak prevention — all useEffect cleanup functions must disconnect observers and remove listeners
-- ReleaseGlowProvider stub replaced (02-02 done); GlowTarget stub will be replaced by Plan 03
-- Parallel execution note: 02-03 modifies index.ts and components/index.ts; coordinate carefully
+**Phase 2 Complete — no open blockers.**
 
 **Phase 3 Visual Complexity:**
 - Portal-based positioning edge cases — getBoundingClientRect may need additional handling for iframes, CSS transforms
 - Z-index stacking contexts — Portal to document.body avoids most issues but test thoroughly
+- Target registry is populated; useGlowTargets() returns live Map<string, HTMLElement> for overlay positioning
 
 ## Session Continuity
 
 Last session: 2026-02-03 (phase execution)
-Stopped at: Completed 02-02-PLAN.md (context infrastructure + provider)
+Stopped at: Completed 02-03-PLAN.md (GlowTarget component) — Phase 2 complete
 Resume file: None
-Next: Execute 02-03-PLAN.md (GlowTarget component) — may already be in progress in parallel
+Next: Phase 3 (overlay positioning and visual layer)
