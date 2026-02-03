@@ -78,8 +78,11 @@ export function GlowPopover({
   // Don't render if closed
   if (!isOpen) return null;
 
-  // Dismiss callback for renderPopover — triggers onOpenChange(false)
-  const dismissCallback = () => setIsOpen(false);
+  // Dismiss callback for renderPopover — calls onDismiss then closes
+  const dismissCallback = () => {
+    onDismiss();
+    setIsOpen(false);
+  };
 
   return createPortal(
     <div
