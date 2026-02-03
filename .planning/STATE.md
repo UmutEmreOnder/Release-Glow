@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-02)
 
 ## Current Position
 
-Phase: 3 of 4 (Eligibility & Display Logic) — In progress
-Plan: 4 of 5 complete
-Status: In progress
-Last activity: 2026-02-03 — Completed 03-04-PLAN.md (GlowTarget enhancement)
+Phase: 3 of 4 (Eligibility & Display Logic) — Complete
+Plan: 5 of 5 complete
+Status: Phase 3 complete
+Last activity: 2026-02-03 — Completed 03-05-PLAN.md (useGlowDismiss hook and public API)
 
-Progress: [████████░░] Phase 1 100% | Phase 2 100% | Phase 3 80% | Overall: ~75% complete
+Progress: [██████████░░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Overall: ~80% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 3.2 min
-- Total execution time: 0.58 hours
+- Total execution time: 0.63 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [████████░░] Phase 1 100% | Phase 2 100% | Phase 3
 |-------|-------|-------|----------|
 | 01-foundation-build-infrastructure | 3 | 10min | 3.3min |
 | 02-core-provider-target-system | 4 | 19min | 4.8min |
-| 03-eligibility-display-logic | 4 | 8min | 2.0min |
+| 03-eligibility-display-logic | 5 | 12min | 2.4min |
 
 **Recent Trend:**
-- Last 5 plans: 02-04 (8min), 03-01 (2min), 03-02 (2min), 03-03 (2min), 03-04 (2min)
-- Trend: Phase 3 pure-auto tasks consistently 2min; 02-04 included human-verify pause
+- Last 5 plans: 03-01 (2min), 03-02 (2min), 03-03 (2min), 03-04 (2min), 03-05 (4min)
+- Trend: Phase 3 pure-auto tasks consistently 2min; 03-05 included human-verify checkpoint pause
 
 *Updated after each plan completion*
 
@@ -73,6 +73,8 @@ Recent decisions affecting current work:
 - RenderPopoverProvider nested inside ActiveFeatureProvider (03-04) — matches data-flow direction; GlowTarget reads both contexts independently
 - GlowTarget highlight wrapper shares the ref div with target registration (03-04) — single DOM node toggles between display:contents (inactive) and real box (active + highlight)
 - showPopover gates on ref.current (03-04) — prevents positioning against null on first render; re-render after useEffect populates ref
+- useGlowDismiss is the sole public dismiss API (03-05) — useActiveFeature and useActiveFeatureContext remain internal; shields consumers from context shape
+- dismissCallback calls onDismiss() before setIsOpen(false) (03-05) — exclusion must persist before UI closes; ESC/click-outside already had correct ordering via onOpenChange
 
 ### Pending Todos
 
@@ -80,16 +82,16 @@ None yet.
 
 ### Blockers/Concerns
 
-**Phase 2 Complete — no open blockers.**
+**Phase 3 Complete — no open blockers.**
 
-**Phase 3 Visual Complexity:**
-- Portal-based positioning edge cases — getBoundingClientRect may need additional handling for iframes, CSS transforms
-- Z-index stacking contexts — Portal to document.body avoids most issues but test thoroughly
-- Target registry is populated; useGlowTargets() returns live Map<string, HTMLElement> for overlay positioning
+- Full eligibility-display-dismiss loop is human-verified and closed
+- All three dismiss paths (button, ESC, click-outside) persist exclusions to localStorage
+- Portal-based positioning edge cases (iframes, CSS transforms) remain a concern for Phase 4 integration testing
+- Z-index stacking contexts — Portal to document.body avoids most issues; test thoroughly in Phase 4
 
 ## Session Continuity
 
-Last session: 2026-02-03T12:16:44Z (phase execution)
-Stopped at: Completed 03-04-PLAN.md (GlowTarget enhancement) — Phase 3 in progress (4/5 plans)
+Last session: 2026-02-03T12:20:44Z (phase execution)
+Stopped at: Completed 03-05-PLAN.md (useGlowDismiss hook) — Phase 3 complete (5/5 plans)
 Resume file: None
-Next: 03-05-PLAN.md (useGlowDismiss hook — public dismiss API)
+Next: Phase 4 planning and execution

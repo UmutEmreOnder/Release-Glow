@@ -15,11 +15,11 @@
 - [x] **TARGET-04**: Graceful handling when target not rendered (no errors, silently skip)
 
 ### Eligibility Engine
-- [ ] **ELIG-01**: Check if feature is active for current release (via activeFeatureIds config)
-- [ ] **ELIG-02**: Check if target component is currently mounted
-- [ ] **ELIG-03**: Check if user has already dismissed the feature
-- [ ] **ELIG-04**: Support custom eligibility rules via config (optional rules.isEligible function)
-- [ ] **ELIG-05**: Skip feature silently if any eligibility check fails
+- [x] **ELIG-01**: Check if feature is active for current release (via activeFeatureIds config)
+- [x] **ELIG-02**: Check if target component is currently mounted
+- [x] **ELIG-03**: Check if user has already dismissed the feature
+- [x] **ELIG-04**: Support custom eligibility rules via config (optional rules.isEligible function)
+- [x] **ELIG-05**: Skip feature silently if any eligibility check fails
 
 ### Persistence & Exclusion
 - [x] **PERSIST-01**: localStorage-based exclusion by default (key: `releaseglow:<userId | "anon">`)
@@ -27,15 +27,15 @@
 - [x] **PERSIST-03**: Version-scoped exclusion (store `featureId@version`, not just `featureId`)
 - [x] **PERSIST-04**: Re-highlight feature if version changes (even if previously dismissed)
 - [x] **PERSIST-05**: Fallback to in-memory storage if localStorage unavailable (QuotaExceededError, disabled)
-- [ ] **PERSIST-06**: Exclusion on dismissal (mark feature as seen when user dismisses)
+- [x] **PERSIST-06**: Exclusion on dismissal (mark feature as seen when user dismisses)
 
 ### Display & Highlighting
-- [ ] **DISPLAY-01**: Single-feature display mode (only one highlight shown at a time)
-- [ ] **DISPLAY-02**: Visual highlight overlay rendering (positioning logic, no built-in styles)
-- [ ] **DISPLAY-03**: Headless UI primitives (users provide all styling via custom components or CSS)
-- [ ] **DISPLAY-04**: Content display (title and description from feature config)
-- [ ] **DISPLAY-05**: Dismissal UI mechanism (close button/click handler)
-- [ ] **DISPLAY-06**: Keyboard navigation (ESC key to dismiss)
+- [x] **DISPLAY-01**: Single-feature display mode (only one highlight shown at a time)
+- [x] **DISPLAY-02**: Visual highlight overlay rendering (positioning logic, no built-in styles)
+- [x] **DISPLAY-03**: Headless UI primitives (users provide all styling via custom components or CSS)
+- [x] **DISPLAY-04**: Content display (title and description from feature config)
+- [x] **DISPLAY-05**: Dismissal UI mechanism (close button/click handler)
+- [x] **DISPLAY-06**: Keyboard navigation (ESC key to dismiss)
 
 ### Developer Experience
 - [ ] **DX-01**: README documentation with quick start guide
