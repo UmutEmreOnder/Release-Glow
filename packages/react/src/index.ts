@@ -1,27 +1,26 @@
 // @releaseglow/react - React components and hooks
-// Stub exports for build verification
+// Phase 2: Core Provider & Target System
 
-import { VERSION, type ReleaseGlowConfig, type FeatureConfig } from '@releaseglow/core';
+import { VERSION } from '@releaseglow/core';
 
-export { VERSION, type ReleaseGlowConfig, type FeatureConfig };
+// Re-export core version
+export { VERSION };
 
-// Re-export core for convenience
-export * from '@releaseglow/core';
+// Public types
+export type {
+  FeatureConfig,
+  StorageAdapter,
+  ReleaseGlowProviderProps,
+  GlowTargetProps,
+} from './types';
 
-// Placeholder React components (will be implemented in Phase 2)
+// Storage adapters
+export { LocalStorageAdapter } from './storage';
+
+// Placeholder React components (will be implemented in Plan 02)
 import type { ReactNode } from 'react';
+import type { ReleaseGlowProviderProps, GlowTargetProps } from './types';
 
-export interface ReleaseGlowProviderProps {
-  config: ReleaseGlowConfig;
-  children: ReactNode;
-}
-
-export interface GlowTargetProps {
-  targetId: string;
-  children: ReactNode;
-}
-
-// Stub components for build verification
 export function ReleaseGlowProvider({ children }: ReleaseGlowProviderProps): ReactNode {
   return children;
 }
