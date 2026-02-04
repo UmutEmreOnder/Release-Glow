@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 6 - onDismiss Double-Fire Fix & Test Coverage — Pending
+**Current focus:** Phase 6 - onDismiss Double-Fire Fix & Test Coverage — Complete
 
 ## Current Position
 
-Phase: 6 of 7 (onDismiss Double-Fire Fix & Test Coverage) — Pending
-Plan: 0 of TBD
-Status: Phase 5 complete; awaiting Phase 6 planning
-Last activity: 2026-02-04 — Completed 05-01 (critical fix & dead code cleanup)
+Phase: 6 of 7 (onDismiss Double-Fire Fix & Test Coverage) — Complete
+Plan: 1 of 1
+Status: Phase 6 complete; awaiting Phase 7 execution
+Last activity: 2026-02-04 — Completed 06-01 (onDismiss double-fire fix & test coverage)
 
-Progress: [██████████████████░░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 100% | Phase 6 0% | Phase 7 0% | Overall: 71% complete
+Progress: [████████████████████░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 100% | Phase 6 100% | Phase 7 0% | Overall: 85% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 17
+- Total plans completed: 18
 - Average duration: 3.1 min
-- Total execution time: 0.88 hours
+- Total execution time: 0.93 hours
 
 **By Phase:**
 
@@ -32,10 +32,11 @@ Progress: [██████████████████░░░░] P
 | 03-eligibility-display-logic | 5 | 12min | 2.4min |
 | 04-documentation-testing | 4 | 14min | 3.5min |
 | 05-critical-fix-dead-code-cleanup | 1 | 2min | 2min |
+| 06-ondismiss-double-fire-fix-test-coverage | 1 | 3min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: 04-02 (3min), 04-03 (3min), 04-04 (5min), 05-01 (2min)
-- Trend: 05-01 was the fastest plan -- three surgical changes with zero deviations
+- Last 5 plans: 04-03 (3min), 04-04 (5min), 05-01 (2min), 06-01 (3min)
+- Trend: Surgical fix plans (05-01, 06-01) consistently under 3min
 
 *Updated after each plan completion*
 
@@ -70,7 +71,7 @@ Recent decisions affecting current work:
 - renderPopover accepted as _renderPopover in ReleaseGlowProvider (03-02) — not wired until Plan 04 creates RenderPopoverContext
 - useActiveFeatureContext internal-only, not in public index.ts (03-02) — public dismiss API is useGlowDismiss in Plan 05
 - GlowPopover internal-only, not in public index.ts (03-03) — consumed by GlowTarget via direct import in Plan 04
-- GlowPopover dismiss flows through setIsOpen(false) → onOpenChange → onDismiss (03-03) — single dismiss path for ESC, click-outside, and user close button
+- GlowPopover dismiss flows through context.onOpenChange(false) → onDismiss → setIsOpen(false) (03-03, corrected 06-01) — single dismiss path for ESC, click-outside, and user close button; setIsOpen alone does not trigger onOpenChange
 - strategy: 'fixed' required for portal-rendered popover (03-03) — document.body has no positioned ancestor
 - RenderPopoverProvider nested inside ActiveFeatureProvider (03-04) — matches data-flow direction; GlowTarget reads both contexts independently
 - GlowTarget highlight wrapper shares the ref div with target registration (03-04) — single DOM node toggles between display:contents (inactive) and real box (active + highlight)
@@ -90,6 +91,8 @@ Recent decisions affecting current work:
 - fireEvent.pointerDown for floating-ui outsidePress (04-04) — useDismiss defaults outsidePressEvent to pointerdown, not mousedown
 - core exports VERSION only (05-01) — Phase 1 scaffolding (createConfig, ReleaseGlowConfig, FeatureConfig) removed; react owns its own FeatureConfig
 - VERSION not re-exported from react (05-01) — zero consumers in public API; core VERSION still available via direct @releaseglow/core import
+- dismissCallback routes through context.onOpenChange(false) not setIsOpen(false) (06-01) — floating-ui onOpenChange is only invoked by interaction hooks, not raw state updates; context.onOpenChange(false) is the correct entry point for programmatic dismiss, unifying all three paths
+- Dynamic isEligible test renders own ReleaseGlowProvider (06-01) — features array must be recreated on each state change to capture fresh closure; renderWithProvider wraps once and does not re-create the provider
 
 ### Pending Todos
 
@@ -98,12 +101,13 @@ None yet.
 ### Blockers/Concerns
 
 - Phase 5 release-blocker resolved (README sentinel corrected to "true").
-- Phases 6-7 are tech-debt closure; non-blocking but required before milestone sign-off.
-- 21 tests passing across 4 test files. Known jsdom quirks documented in 04-04 decisions.
+- Phase 6 complete: onDismiss double-fire fixed, 25 tests passing across 4 test files.
+- Phase 7 (milestone sign-off) is the final phase. All tech-debt items closed.
+- Known jsdom quirks documented in 04-04 decisions.
 
 ## Session Continuity
 
-Last session: 2026-02-04T14:13:44Z
-Stopped at: Completed 05-01-PLAN.md (critical fix & dead code cleanup)
+Last session: 2026-02-04T15:03:32Z
+Stopped at: Completed 06-01-PLAN.md (onDismiss double-fire fix & test coverage)
 Resume file: None
-Next: Plan Phase 6 (`/gsd:plan-phase 6`)
+Next: Execute Phase 7 (milestone sign-off)
