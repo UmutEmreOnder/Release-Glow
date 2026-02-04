@@ -78,10 +78,11 @@ export function GlowPopover({
   // Don't render if closed
   if (!isOpen) return null;
 
-  // Dismiss callback for renderPopover — calls onDismiss then closes
+  // Dismiss callback for renderPopover — routes through onOpenChange so that
+  // close-button, ESC, and click-outside all share the same dismiss path.
+  // onOpenChange calls onDismiss() then setIsOpen(false); no direct calls needed here.
   const dismissCallback = () => {
-    onDismiss();
-    setIsOpen(false);
+    context.onOpenChange(false);
   };
 
   return createPortal(

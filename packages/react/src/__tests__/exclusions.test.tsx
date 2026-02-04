@@ -116,6 +116,7 @@ describe('Exclusion persistence via MockStorageAdapter', () => {
     // dismissFeature calls markExcluded first, then feature.onDismiss.
     await waitFor(() => {
       expect(onDismissSpy).toHaveBeenCalledWith('callback-feat');
+      expect(onDismissSpy).toHaveBeenCalledTimes(1);
     });
   });
 });
