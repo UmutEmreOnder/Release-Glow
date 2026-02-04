@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 5 - Critical Fix & Dead Code Cleanup — Pending
+**Current focus:** Phase 6 - Bundle Size CI — Pending
 
 ## Current Position
 
-Phase: 5 of 7 (Critical Fix & Dead Code Cleanup) — Pending
-Plan: 0 of 1
-Status: Gap closure phases added; awaiting plan for Phase 5
-Last activity: 2026-02-04 — Added Phases 5-7 from milestone audit gap closure
+Phase: 6 of 7 (Bundle Size CI) — Pending
+Plan: 0 of TBD
+Status: Phase 5 complete; awaiting Phase 6 planning
+Last activity: 2026-02-04 — Completed 05-01 (critical fix & dead code cleanup)
 
-Progress: [████████████████░░░░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 0% | Phase 6 0% | Phase 7 0% | Overall: 57% complete
+Progress: [██████████████████░░░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 100% | Phase 6 0% | Phase 7 0% | Overall: 71% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 16
-- Average duration: 3.2 min
-- Total execution time: 0.85 hours
+- Total plans completed: 17
+- Average duration: 3.1 min
+- Total execution time: 0.88 hours
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: [████████████████░░░░░░] P
 | 02-core-provider-target-system | 4 | 19min | 4.8min |
 | 03-eligibility-display-logic | 5 | 12min | 2.4min |
 | 04-documentation-testing | 4 | 14min | 3.5min |
+| 05-critical-fix-dead-code-cleanup | 1 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (3min), 04-02 (3min), 04-03 (3min), 04-04 (5min)
-- Trend: Phase 4 test plans stable at 3-5min; 04-04 slightly longer due to jsdom localStorage mocking investigation
+- Last 5 plans: 04-02 (3min), 04-03 (3min), 04-04 (5min), 05-01 (2min)
+- Trend: 05-01 was the fastest plan -- three surgical changes with zero deviations
 
 *Updated after each plan completion*
 
@@ -87,6 +88,8 @@ Recent decisions affecting current work:
 - Storage.prototype.setItem spy over localStorage instance override (04-04) — jsdom Storage does not honour Object.defineProperty or vi.spyOn on the instance; prototype is the dispatch target
 - DOMException normalised to Error in LocalStorageAdapter (04-04) — jsdom DOMException does not extend Error; onError callback was silently dropped; production browsers unaffected
 - fireEvent.pointerDown for floating-ui outsidePress (04-04) — useDismiss defaults outsidePressEvent to pointerdown, not mousedown
+- core exports VERSION only (05-01) — Phase 1 scaffolding (createConfig, ReleaseGlowConfig, FeatureConfig) removed; react owns its own FeatureConfig
+- VERSION not re-exported from react (05-01) — zero consumers in public API; core VERSION still available via direct @releaseglow/core import
 
 ### Pending Todos
 
@@ -94,13 +97,13 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 5 is the release-blocker (README sentinel mismatch breaks custom StorageAdapter interop).
+- Phase 5 release-blocker resolved (README sentinel corrected to "true").
 - Phases 6-7 are tech-debt closure; non-blocking but required before milestone sign-off.
 - 21 tests passing across 4 test files. Known jsdom quirks documented in 04-04 decisions.
 
 ## Session Continuity
 
-Last session: 2026-02-04 (gap closure planning)
-Stopped at: Added Phases 5-7 from milestone audit results
+Last session: 2026-02-04T14:13:44Z
+Stopped at: Completed 05-01-PLAN.md (critical fix & dead code cleanup)
 Resume file: None
-Next: Plan Phase 5 (`/gsd:plan-phase 5`)
+Next: Plan Phase 6 (`/gsd:plan-phase 6`)
