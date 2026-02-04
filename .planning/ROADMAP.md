@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Core Provider & Target System** - Provider-based architecture with target registration and persistence
 - [x] **Phase 3: Eligibility & Display Logic** - Feature eligibility checking and overlay rendering
 - [x] **Phase 4: Documentation & Testing** - README, unit tests, and examples
-- [ ] **Phase 5: Critical Fix & Dead Code Cleanup** - README sentinel fix, orphaned exports and dead file removal
+- [x] **Phase 5: Critical Fix & Dead Code Cleanup** - README sentinel fix, orphaned exports and dead file removal
 - [ ] **Phase 6: onDismiss Double-Fire Fix & Test Coverage** - Bug fix and missing test coverage for dismiss path and GlowTarget props
 - [ ] **Phase 7: Public API Documentation** - Document all public hooks in README API Reference
 
@@ -108,7 +108,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 05-01-PLAN.md — README sentinel fix, dead export removal, orphaned file deletion
+- [x] 05-01-PLAN.md — README sentinel fix, dead export removal, orphaned file deletion
 
 ### Phase 6: onDismiss Double-Fire Fix & Test Coverage
 **Goal**: The observable onDismiss double-fire bug is fixed and all identified test gaps are covered
@@ -150,6 +150,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. Core Provider & Target System | 4/4 | ✓ Complete | 2026-02-03 |
 | 3. Eligibility & Display Logic | 5/5 | ✓ Complete | 2026-02-03 |
 | 4. Documentation & Testing | 4/4 | ✓ Complete | 2026-02-04 |
-| 5. Critical Fix & Dead Code Cleanup | 0/1 | Planned | — |
+| 5. Critical Fix & Dead Code Cleanup | 1/1 | ✓ Complete | 2026-02-04 |
 | 6. onDismiss Double-Fire Fix & Test Coverage | 0/1 | Pending | — |
 | 7. Public API Documentation | 0/1 | Pending | — |

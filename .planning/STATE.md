@@ -5,11 +5,11 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 6 - Bundle Size CI — Pending
+**Current focus:** Phase 6 - onDismiss Double-Fire Fix & Test Coverage — Pending
 
 ## Current Position
 
-Phase: 6 of 7 (Bundle Size CI) — Pending
+Phase: 6 of 7 (onDismiss Double-Fire Fix & Test Coverage) — Pending
 Plan: 0 of TBD
 Status: Phase 5 complete; awaiting Phase 6 planning
 Last activity: 2026-02-04 — Completed 05-01 (critical fix & dead code cleanup)
