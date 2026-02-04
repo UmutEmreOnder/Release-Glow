@@ -378,7 +378,7 @@ If you want a feature to **never** re-highlight after the first dismissal regard
 The `StorageAdapter` interface is deliberately minimal and Promise-based:
 
 - **`getItem(key)`** -- Called on mount to check whether each feature has already been dismissed. Must return `null` for unknown keys.
-- **`setItem(key, value)`** -- Called immediately when the user dismisses. The value is always the string `"1"`.
+- **`setItem(key, value)`** -- Called immediately when the user dismisses. The value is always the string `"true"`.
 - **`removeItem(key)`** -- Available for cases where you need to programmatically un-dismiss a feature (e.g. resetting state during development).
 
 Because every method returns a Promise, you can back the adapter with an HTTP endpoint, IndexedDB, or any other async store without blocking the React render cycle.
