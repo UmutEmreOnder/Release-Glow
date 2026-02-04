@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Eligibility & Display Logic** - Feature eligibility checking and overlay rendering
 - [x] **Phase 4: Documentation & Testing** - README, unit tests, and examples
 - [x] **Phase 5: Critical Fix & Dead Code Cleanup** - README sentinel fix, orphaned exports and dead file removal
-- [ ] **Phase 6: onDismiss Double-Fire Fix & Test Coverage** - Bug fix and missing test coverage for dismiss path and GlowTarget props
+- [x] **Phase 6: onDismiss Double-Fire Fix & Test Coverage** - Bug fix and missing test coverage for dismiss path and GlowTarget props
 - [ ] **Phase 7: Public API Documentation** - Document all public hooks in README API Reference
 
 ## Phase Details
@@ -124,7 +124,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 06-01-PLAN.md — GlowPopover dismissCallback fix, onDismiss assert, useGlowDismiss test, prop and isEligible tests
+- [x] 06-01-PLAN.md — GlowPopover dismissCallback fix, onDismiss assert, useGlowDismiss test, prop and isEligible tests
 
 ### Phase 7: Public API Documentation
 **Goal**: Every symbol in the public index.ts has a corresponding entry in the README API Reference
@@ -151,5 +151,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 3. Eligibility & Display Logic | 5/5 | ✓ Complete | 2026-02-03 |
 | 4. Documentation & Testing | 4/4 | ✓ Complete | 2026-02-04 |
 | 5. Critical Fix & Dead Code Cleanup | 1/1 | ✓ Complete | 2026-02-04 |
-| 6. onDismiss Double-Fire Fix & Test Coverage | 0/1 | Pending | — |
+| 6. onDismiss Double-Fire Fix & Test Coverage | 1/1 | ✓ Complete | 2026-02-04 |
 | 7. Public API Documentation | 0/1 | Pending | — |

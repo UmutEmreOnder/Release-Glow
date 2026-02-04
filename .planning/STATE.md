@@ -5,13 +5,13 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 6 - onDismiss Double-Fire Fix & Test Coverage — Complete
+**Current focus:** Phase 7 - Public API Documentation — Pending
 
 ## Current Position
 
-Phase: 6 of 7 (onDismiss Double-Fire Fix & Test Coverage) — Complete
-Plan: 1 of 1
-Status: Phase 6 complete; awaiting Phase 7 execution
+Phase: 7 of 7 (Public API Documentation) — Pending
+Plan: 0 of TBD
+Status: Phase 6 complete; awaiting Phase 7 planning
 Last activity: 2026-02-04 — Completed 06-01 (onDismiss double-fire fix & test coverage)
 
 Progress: [████████████████████░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 100% | Phase 6 100% | Phase 7 0% | Overall: 85% complete
@@ -110,4 +110,4 @@ None yet.
 Last session: 2026-02-04T15:03:32Z
 Stopped at: Completed 06-01-PLAN.md (onDismiss double-fire fix & test coverage)
 Resume file: None
-Next: Execute Phase 7 (milestone sign-off)
+Next: Plan Phase 7 (`/gsd:plan-phase 7`)
