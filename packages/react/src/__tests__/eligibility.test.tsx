@@ -1,6 +1,8 @@
-import { describe, it, expect } from 'vitest';
-import { screen, waitFor, fireEvent, within } from '@testing-library/react';
+import { describe, it, expect, afterEach } from 'vitest';
+import { screen, waitFor, fireEvent, within, cleanup, render } from '@testing-library/react';
+import { useState } from 'react';
 import { GlowTarget } from '../components/GlowTarget';
+import { ReleaseGlowProvider } from '../components/ReleaseGlowProvider';
 import { renderWithProvider, MockStorageAdapter } from './helpers';
 import type { RenderPopoverProps } from '../types';
 
@@ -17,6 +19,8 @@ function TestPopover({ title, dismiss }: RenderPopoverProps) {
 }
 
 describe('Eligibility logic (useActiveFeature)', () => {
+  afterEach(cleanup);
+
   it('feature active + target mounted = popover appears', async () => {
     const storage = new MockStorageAdapter();
 
@@ -176,6 +180,49 @@ describe('Eligibility logic (useActiveFeature)', () => {
     // After A is excluded, B becomes the active feature
     await waitFor(() => {
       expect(screen.getByText('Feature B')).toBeDefined();
+    });
+  });
+
+  it('dynamic isEligible closure reacts to state changes', async () => {
+    const storage = new MockStorageAdapter();
+
+    function TestHost() {
+      const [eligible, setEligible] = useState(false);
+
+      // Features array is recreated on each render, capturing fresh eligible value
+      const features = [
+        {
+          id: 'dynamic-elig',
+          version: '1.0.0',
+          targetId: 'btn-dynamic',
+          title: 'Dynamic Eligibility',
+          rules: { isEligible: () => eligible },
+        },
+      ];
+
+      return (
+        <ReleaseGlowProvider features={features} storageAdapter={storage} renderPopover={TestPopover}>
+          <button onClick={() => setEligible(true)}>Make Eligible</button>
+          <GlowTarget targetId="btn-dynamic">
+            <button>Dynamic Target</button>
+          </GlowTarget>
+        </ReleaseGlowProvider>
+      );
+    }
+
+    render(<TestHost />);
+
+    // Initially ineligible - no popover
+    await waitFor(() => {
+      expect(screen.queryByText('Dynamic Eligibility')).toBeNull();
+    });
+
+    // Flip state to eligible
+    fireEvent.click(screen.getByText('Make Eligible'));
+
+    // Popover must now appear
+    await waitFor(() => {
+      expect(screen.getByText('Dynamic Eligibility')).toBeDefined();
     });
   });
 });

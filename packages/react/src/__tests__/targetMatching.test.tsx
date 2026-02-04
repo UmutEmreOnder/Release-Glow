@@ -1,8 +1,13 @@
-import { describe, it, expect } from 'vitest';
-import { waitFor } from '@testing-library/react';
+import { describe, it, expect, afterEach } from 'vitest';
+import { waitFor, screen, cleanup } from '@testing-library/react';
 import { GlowTarget } from '../components/GlowTarget';
 import { useGlowTargets } from '../contexts/TargetsContext';
-import { renderWithProvider } from './helpers';
+import { renderWithProvider, MockStorageAdapter } from './helpers';
+import type { RenderPopoverProps } from '../types';
+
+function TestPopover({ title }: RenderPopoverProps) {
+  return <div><span>{title}</span></div>;
+}
 
 // ---------------------------------------------------------------------------
 // Test harness: a component that reads the targets Map and writes its current
@@ -20,6 +25,8 @@ function TargetsReader({ snapshot }: { snapshot: TargetsSnapshot }) {
 }
 
 describe('GlowTarget registration lifecycle', () => {
+  afterEach(cleanup);
+
   it('registers on mount', async () => {
     const snapshot: TargetsSnapshot = { current: new Map() };
 
@@ -162,5 +169,51 @@ describe('GlowTarget registration lifecycle', () => {
       expect(snapshot.current.has('btn-stable')).toBe(true);
       expect(snapshot.current.size).toBe(1);
     });
+  });
+
+  it('showMessage={false} suppresses popover while target is active', async () => {
+    renderWithProvider(
+      <GlowTarget targetId="btn-no-message" showMessage={false}>
+        <button>No Message Target</button>
+      </GlowTarget>,
+      {
+        features: [
+          { id: 'feat-no-msg', version: '1.0.0', targetId: 'btn-no-message', title: 'Should Not Show' },
+        ],
+        renderPopover: TestPopover,
+      }
+    );
+
+    // Target is present
+    expect(screen.getByText('No Message Target')).toBeDefined();
+
+    // Wait a tick for hydration, then assert no popover
+    await waitFor(() => {
+      expect(screen.queryByText('Should Not Show')).toBeNull();
+    });
+  });
+
+  it('highlight={false} keeps popover but wrapper uses display:contents', async () => {
+    const { container } = renderWithProvider(
+      <GlowTarget targetId="btn-no-highlight" highlight={false}>
+        <button>No Highlight Target</button>
+      </GlowTarget>,
+      {
+        features: [
+          { id: 'feat-no-hl', version: '1.0.0', targetId: 'btn-no-highlight', title: 'Highlight Off' },
+        ],
+        renderPopover: TestPopover,
+      }
+    );
+
+    // Popover MUST appear (highlight only affects wrapper style, not popover)
+    await waitFor(() => {
+      expect(screen.getByText('Highlight Off')).toBeDefined();
+    });
+
+    // The wrapper div should have display:contents (no highlight box)
+    const targetButton = screen.getByText('No Highlight Target');
+    const wrapperDiv = targetButton.parentElement;
+    expect(wrapperDiv?.style.display).toBe('contents');
   });
 });

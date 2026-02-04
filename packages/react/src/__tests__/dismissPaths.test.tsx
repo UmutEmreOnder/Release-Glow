@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { screen, waitFor, fireEvent, cleanup, within } from '@testing-library/react';
+import { screen, waitFor, fireEvent, cleanup, within, act } from '@testing-library/react';
 import { GlowTarget } from '../components/GlowTarget';
+import { useGlowDismiss } from '../hooks/useGlowDismiss';
 import { renderWithProvider, MockStorageAdapter } from './helpers';
 import type { RenderPopoverProps } from '../types';
 
@@ -142,5 +143,41 @@ describe('Dismiss paths', () => {
     await waitFor(() => {
       expect(screen.queryByText(FEATURE.title)).toBeNull();
     });
+  });
+
+  it('useGlowDismiss programmatically dismisses active feature', async () => {
+    const storage = new MockStorageAdapter();
+    let dismissFn: () => void = () => {};
+
+    function DismissCaller() {
+      dismissFn = useGlowDismiss(FEATURE.id);
+      return null;
+    }
+
+    renderWithProvider(
+      <>
+        <GlowTarget targetId={FEATURE.targetId}>
+          <button>Target</button>
+        </GlowTarget>
+        <DismissCaller />
+      </>,
+      { features: [FEATURE], storageAdapter: storage, renderPopover: TestPopover }
+    );
+
+    // Wait for popover
+    await waitFor(() => {
+      expect(screen.getByText(FEATURE.title)).toBeDefined();
+    });
+
+    // Trigger programmatic dismiss
+    act(() => { dismissFn(); });
+
+    // Popover must disappear
+    await waitFor(() => {
+      expect(screen.queryByText(FEATURE.title)).toBeNull();
+    });
+
+    // Exclusion must be persisted
+    expect(storage.store.get('releaseglow:dismiss-test@1.0.0')).toBe('true');
   });
 });
