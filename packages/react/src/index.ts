@@ -1,11 +1,6 @@
 // @releaseglow/react - React components and hooks
 // Phase 2: Core Provider & Target System
 
-import { VERSION } from '@releaseglow/core';
-
-// Re-export core version
-export { VERSION };
-
 // Public types
 export type {
   FeatureConfig,
