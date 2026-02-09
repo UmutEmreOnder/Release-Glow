@@ -106,9 +106,15 @@ None yet.
 
 None - all phases complete.
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 1 | Add experimental project warning to README | 2026-02-09 | 1ff1225 | [1-add-experimental-project-warning-to-read](./quick/1-add-experimental-project-warning-to-read/) |
+
 ## Session Continuity
 
 Last session: 2026-02-09T20:33:52Z
-Stopped at: Completed 07-01-PLAN.md (clean public API surface and complete API Reference)
+Stopped at: Completed quick task 1: Add experimental project warning to README
 Resume file: None
 Next: Milestone complete - ready for v0.1 sign-off (`/gsd:complete-milestone`)
