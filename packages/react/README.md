@@ -6,6 +6,9 @@
 [![bundle size](https://img.shields.io/npm/bundle-size/@releaseglow/react.svg?style=flat)](https://bundlephobia.com/result?p=@releaseglow/react)
 [![license](https://img.shields.io/npm/l/@releaseglow/react.svg?style=flat)](https://github.com/releaseglow/releaseglow/blob/main/LICENSE)
 
+> [!WARNING]
+> **Experimental -- not yet published.** ReleaseGlow is pre-1.0 software under active development. APIs may change without notice between minor versions. Do not use in production until a stable release is announced.
+
 When you ship a new feature, ReleaseGlow draws attention to it exactly where it lives in your UI -- no modal, no tour, no noise. Users see the highlight once, dismiss it, and never see it again until the feature actually changes.
 
 ---
