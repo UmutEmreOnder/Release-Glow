@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "WebSearch",
+      "WebFetch(domain:introjs.com)",
+      "WebFetch(domain:shepherdjs.dev)",
+      "WebFetch(domain:docs.react-joyride.com)",
+      "WebFetch(domain:tsup.egoist.dev)",
+      "WebFetch(domain:vitest.dev)",
+      "WebFetch(domain:driverjs.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:martinfowler.com)",
+      "Bash(git check-ignore:*)"
+    ]
+  }
+}
