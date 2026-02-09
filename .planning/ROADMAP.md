@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Documentation & Testing** - README, unit tests, and examples
 - [x] **Phase 5: Critical Fix & Dead Code Cleanup** - README sentinel fix, orphaned exports and dead file removal
 - [x] **Phase 6: onDismiss Double-Fire Fix & Test Coverage** - Bug fix and missing test coverage for dismiss path and GlowTarget props
-- [ ] **Phase 7: Public API Documentation** - Document all public hooks in README API Reference
+- [x] **Phase 7: Public API Documentation** - Document all public hooks in README API Reference
 
 ## Phase Details
 
@@ -137,7 +137,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 07-01-PLAN.md — Audit index.ts exports, document or remove each public hook in README
+- [x] 07-01-PLAN.md — Audit index.ts exports, document or remove each public hook in README
 
 ## Progress
 
@@ -152,4 +152,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 4. Documentation & Testing | 4/4 | ✓ Complete | 2026-02-04 |
 | 5. Critical Fix & Dead Code Cleanup | 1/1 | ✓ Complete | 2026-02-04 |
 | 6. onDismiss Double-Fire Fix & Test Coverage | 1/1 | ✓ Complete | 2026-02-04 |
-| 7. Public API Documentation | 0/1 | Pending | — |
+| 7. Public API Documentation | 1/1 | ✓ Complete | 2026-02-09 |
