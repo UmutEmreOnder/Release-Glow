@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-02)
 
 **Core value:** Users discover new features exactly where they appear in the UI, see them once, and never see them again after dismissal - no noise, no missed releases.
-**Current focus:** Phase 7 - Public API Documentation — Pending
+**Current focus:** Phase 7 - Public API Documentation — Complete
 
 ## Current Position
 
-Phase: 7 of 7 (Public API Documentation) — Pending
-Plan: 0 of TBD
-Status: Phase 6 complete; awaiting Phase 7 planning
-Last activity: 2026-02-04 — Completed 06-01 (onDismiss double-fire fix & test coverage)
+Phase: 7 of 7 (Public API Documentation) — Complete
+Plan: 1 of 1
+Status: Phase 7 complete - milestone ready for sign-off
+Last activity: 2026-02-09 — Completed 07-01 (clean public API surface and complete API Reference)
 
-Progress: [████████████████████░░] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 100% | Phase 6 100% | Phase 7 0% | Overall: 85% complete
+Progress: [██████████████████████] Phase 1 100% | Phase 2 100% | Phase 3 100% | Phase 4 100% | Phase 5 100% | Phase 6 100% | Phase 7 100% | Overall: 100% complete
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 18
-- Average duration: 3.1 min
-- Total execution time: 0.93 hours
+- Total plans completed: 19
+- Average duration: 3.0 min
+- Total execution time: 0.97 hours
 
 **By Phase:**
 
@@ -33,10 +33,11 @@ Progress: [████████████████████░░] P
 | 04-documentation-testing | 4 | 14min | 3.5min |
 | 05-critical-fix-dead-code-cleanup | 1 | 2min | 2min |
 | 06-ondismiss-double-fire-fix-test-coverage | 1 | 3min | 3min |
+| 07-public-api-documentation | 1 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 04-03 (3min), 04-04 (5min), 05-01 (2min), 06-01 (3min)
-- Trend: Surgical fix plans (05-01, 06-01) consistently under 3min
+- Last 5 plans: 04-04 (5min), 05-01 (2min), 06-01 (3min), 07-01 (2min)
+- Trend: Documentation and fix plans consistently under 3min
 
 *Updated after each plan completion*
 
@@ -93,6 +94,9 @@ Recent decisions affecting current work:
 - VERSION not re-exported from react (05-01) — zero consumers in public API; core VERSION still available via direct @releaseglow/core import
 - dismissCallback routes through context.onOpenChange(false) not setIsOpen(false) (06-01) — floating-ui onOpenChange is only invoked by interaction hooks, not raw state updates; context.onOpenChange(false) is the correct entry point for programmatic dismiss, unifying all three paths
 - Dynamic isEligible test renders own ReleaseGlowProvider (06-01) — features array must be recreated on each state change to capture fresh closure; renderWithProvider wraps once and does not re-create the provider
+- Removed internal hooks from public API (07-01) — useGlowTargets, useTargetsDispatch, useGlowExclusions, useFeatures now internal-only; prevents consumers from depending on implementation details
+- Type props reference their components (07-01) — ReleaseGlowProviderProps and GlowTargetProps entries are minimal references pointing to component sections, avoiding props table duplication
+- 1:1 export-to-documentation mapping (07-01) — every named export in index.ts has a corresponding ### heading in README API Reference
 
 ### Pending Todos
 
@@ -100,14 +104,11 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 5 release-blocker resolved (README sentinel corrected to "true").
-- Phase 6 complete: onDismiss double-fire fixed, 25 tests passing across 4 test files.
-- Phase 7 (milestone sign-off) is the final phase. All tech-debt items closed.
-- Known jsdom quirks documented in 04-04 decisions.
+None - all phases complete.
 
 ## Session Continuity
 
-Last session: 2026-02-04T15:03:32Z
-Stopped at: Completed 06-01-PLAN.md (onDismiss double-fire fix & test coverage)
+Last session: 2026-02-09T20:33:52Z
+Stopped at: Completed 07-01-PLAN.md (clean public API surface and complete API Reference)
 Resume file: None
-Next: Plan Phase 7 (`/gsd:plan-phase 7`)
+Next: Milestone complete - ready for v0.1 sign-off (`/gsd:complete-milestone`)
