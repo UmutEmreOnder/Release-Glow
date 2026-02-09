@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@releaseglow/react.svg?style=flat)](https://www.npmjs.com/package/@releaseglow/react)
 [![bundle size](https://img.shields.io/npm/bundle-size/@releaseglow/react.svg?style=flat)](https://bundlephobia.com/result?p=@releaseglow/react)
-[![license](https://img.shields.io/npm/l/@releaseglow/react.svg?style=flat)](https://github.com/releaseglow/releaseglow/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/@releaseglow/react.svg?style=flat)](https://github.com/UmutEmreOnder/Release-Glow/blob/main/LICENSE)
 
 > **Experimental**
 > 
