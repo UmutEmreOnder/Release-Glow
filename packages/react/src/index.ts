@@ -19,7 +19,4 @@ export { ReleaseGlowProvider } from './components/ReleaseGlowProvider';
 export { GlowTarget } from './components/GlowTarget';
 
 // Hooks
-export { useGlowTargets, useTargetsDispatch } from './contexts/TargetsContext';
-export { useGlowExclusions } from './contexts/ExclusionsContext';
-export { useFeatures } from './contexts/FeaturesContext';
 export { useGlowDismiss } from './hooks/useGlowDismiss';

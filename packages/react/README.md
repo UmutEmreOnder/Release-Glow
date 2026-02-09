@@ -172,6 +172,20 @@ import { ReleaseGlowProvider } from '@releaseglow/react';
 </ReleaseGlowProvider>
 ```
 
+### ReleaseGlowProviderProps
+
+The TypeScript type for the props accepted by `ReleaseGlowProvider`. Useful when wrapping the provider in your own component.
+
+```typescript
+import type { ReleaseGlowProviderProps } from '@releaseglow/react';
+
+function MyProvider(props: ReleaseGlowProviderProps) {
+  return <ReleaseGlowProvider {...props} />;
+}
+```
+
+See [ReleaseGlowProvider](#releaseglowprovider) for the full props reference.
+
 ### FeatureConfig
 
 Each object in the `features` array describes one highlightable feature.
@@ -232,6 +246,20 @@ import { GlowTarget } from '@releaseglow/react';
 </GlowTarget>
 ```
 
+### GlowTargetProps
+
+The TypeScript type for the props accepted by `GlowTarget`. Useful when wrapping the target in your own component.
+
+```typescript
+import type { GlowTargetProps } from '@releaseglow/react';
+
+function MyTarget(props: GlowTargetProps) {
+  return <GlowTarget {...props} />;
+}
+```
+
+See [GlowTarget](#glowtarget) for the full props reference.
+
 ### RenderPopoverProps
 
 The props object passed to every `renderPopover` function, whether defined on the provider or on an individual `GlowTarget`.
@@ -262,6 +290,19 @@ The interface you implement to replace the default `localStorage` persistence. A
 | `setItem` | `(key: string, value: string) => Promise<void>` | Write or overwrite a value. |
 | `removeItem` | `(key: string) => Promise<void>` | Delete a value. No-op if the key does not exist. |
 
+### LocalStorageAdapter
+
+The built-in `StorageAdapter` that persists dismissals to `localStorage`. Used by default when no `storageAdapter` prop is passed to `ReleaseGlowProvider`. Falls back to in-memory storage if `localStorage` is unavailable or throws an error.
+
+You do not need to instantiate or extend this class. To replace it entirely, implement the `StorageAdapter` interface and pass it to the provider.
+
+```typescript
+import { LocalStorageAdapter } from '@releaseglow/react';
+
+// Typically you never need to reference this directly.
+// It is shown here for completeness. The provider uses it automatically.
+```
+
 ### Placement
 
 Controls where the popover is positioned relative to its target element.
@@ -271,6 +312,29 @@ type Placement = 'top' | 'bottom' | 'left' | 'right';
 ```
 
 Default is `'bottom'`.
+
+### useGlowDismiss
+
+Returns a function that dismisses a specific feature by its `id`. The dismissal is persisted to storage and the next eligible feature becomes active.
+
+If the specified feature is not currently the active feature, the returned function is a no-op.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `featureId` | `string` | The `id` of the feature to dismiss. |
+
+**Returns:** `() => void` — a stable callback that dismisses the feature when called.
+
+```typescript
+import { useGlowDismiss } from '@releaseglow/react';
+
+function SkipButton() {
+  const dismiss = useGlowDismiss('new-export');
+  return <button onClick={dismiss}>I already know about this</button>;
+}
+```
+
+See [Programmatic Dismiss](#programmatic-dismiss) in Advanced Examples for a full usage scenario.
 
 ---
 
